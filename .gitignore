@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+# Raw downloads and engine cache are large and reproducible with `chess-insights all`.
+data/
