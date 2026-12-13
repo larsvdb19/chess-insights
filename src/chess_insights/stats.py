@@ -40,26 +40,40 @@ def clock_bucket(m: MoveEval, base: int) -> str | None:
     return CLOCK_BUCKETS[-1][1]
 
 
-def build(games: list[dict], analyses: dict[str, dict]) -> dict:
-    """Compute every statistic for the report from games + engine analyses."""
-    rows = []          # one row per analysed game
-    all_moves: list[tuple[dict, MoveEval]] = []
+def game_row(g: dict, a: dict) -> dict | None:
+    """Judge every move of one game and condense it into a report row."""
+    ev = evaluate_game(g, a)
+    if not ev:
+        return None
+    late = [m for m in ev if m.ply >= 10]
+    return {"game": g, "moves": ev, "score": SCORE[g["result"]],
+            "expected": expected_score(g["my_rating"], g["opp_rating"]),
+            "accuracy": mean(m.accuracy for m in ev),
+            "acpl": mean(_cpl(m) for m in ev),
+            "max_wp": max((m.wp_after for m in late), default=50),
+            "min_wp": min((m.wp_after for m in late), default=50)}
+
+
+def prepare_rows(games: list[dict], analyses: dict[str, dict]) -> list[dict]:
+    """One row per analysed game (the expensive step: replays every move)."""
+    rows = []
     for g in games:
         a = analyses.get(g["id"])
-        if not a:
-            continue
-        ev = evaluate_game(g, a)
-        if not ev:
-            continue
-        exp = expected_score(g["my_rating"], g["opp_rating"])
-        late = [m for m in ev if m.ply >= 10]
-        max_wp = max((m.wp_after for m in late), default=50)
-        min_wp = min((m.wp_after for m in late), default=50)
-        rows.append({"game": g, "moves": ev, "score": SCORE[g["result"]], "expected": exp,
-                     "accuracy": mean(m.accuracy for m in ev),
-                     "acpl": mean(_cpl(m) for m in ev),
-                     "max_wp": max_wp, "min_wp": min_wp})
-        all_moves.extend((g, m) for m in ev)
+        if a:
+            r = game_row(g, a)
+            if r:
+                rows.append(r)
+    return rows
+
+
+def build(games: list[dict], analyses: dict[str, dict]) -> dict:
+    """Compute every statistic for the report from games + engine analyses."""
+    return aggregate(prepare_rows(games, analyses))
+
+
+def aggregate(rows: list[dict]) -> dict:
+    """Statistics for a (possibly filtered) list of rows from :func:`prepare_rows`."""
+    all_moves: list[tuple[dict, MoveEval]] = [(r["game"], m) for r in rows for m in r["moves"]]
 
     return {
         "n_games": len(rows),
