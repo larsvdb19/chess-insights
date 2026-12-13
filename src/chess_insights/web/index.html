@@ -77,6 +77,31 @@ ol.focus li,ul.plain li{margin:6px 0}
 .empty{padding:40px;text-align:center;color:var(--text-secondary)}
 .loading{opacity:.5;transition:opacity .2s}
 .scroll{overflow-x:auto}
+/* ---- Claude chat ---- */
+#chat-open{position:fixed;right:20px;bottom:20px;z-index:20;border-radius:999px;padding:10px 18px;
+box-shadow:0 4px 16px rgba(0,0,0,.18);font-weight:600}
+#chat{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);z-index:30;background:var(--surface-1);
+border-left:1px solid var(--grid);box-shadow:-6px 0 24px rgba(0,0,0,.12);display:none;flex-direction:column}
+#chat.open{display:flex}
+#chat .hd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--grid)}
+#chat .hd b{flex:1;font-size:16px}#chat .hd button{padding:3px 8px;font-size:13px}
+#chat-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:92%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--s1);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--surface-2);border-bottom-left-radius:4px}
+.msg.bot p{margin:0 0 8px}.msg.bot p:last-child{margin-bottom:0}.msg.bot ul,.msg.bot ol{margin:4px 0 8px;padding-left:20px}
+.msg.bot h4{margin:8px 0 4px;font-size:14px}.msg.bot pre{background:var(--surface-3);padding:8px;border-radius:6px;overflow-x:auto;font-size:12px}
+.msg.err{align-self:stretch;background:transparent;border:1px solid var(--bad);color:var(--bad)}
+.steps{font-size:12px;color:var(--text-secondary);align-self:flex-start}
+.steps div::before{content:"↳ "}
+#chat form{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--grid)}
+#chat textarea{flex:1;font:inherit;font-size:14px;resize:none;border:1px solid var(--grid);border-radius:8px;padding:7px 9px;
+background:var(--surface-2);color:var(--text-primary);min-height:40px;max-height:140px}
+#chat-settings{padding:12px 14px;border-bottom:1px solid var(--grid);font-size:13px;display:none;background:var(--surface-2)}
+#chat-settings.open{display:block}#chat-settings input{width:100%;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--grid);
+border-radius:6px;background:var(--surface-1);color:var(--text-primary);margin:6px 0}
+.sugg{display:flex;flex-wrap:wrap;gap:6px}.sugg button{font-size:12px;padding:4px 9px;border-radius:999px}
+button.link{background:none;border:0;padding:0;color:var(--s1);font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -165,6 +190,26 @@ ol.focus li,ul.plain li{margin:6px 0}
   </section>
 </main>
 <div class="tip" id="tip"></div>
+<button id="chat-open" class="primary" title="Stel Claude vragen over je partijen">Vraag Claude</button>
+<aside id="chat" aria-label="Claude">
+  <div class="hd"><b>Vraag Claude</b>
+    <button id="chat-new" title="Nieuw gesprek">Nieuw</button>
+    <button id="chat-gear" title="Instellingen">⚙</button>
+    <button id="chat-close" title="Sluiten">✕</button></div>
+  <div id="chat-settings">
+    <div id="chat-cred" style="margin-bottom:8px"></div>
+    <label>Anthropic API-key<input id="chat-key" type="password" placeholder="sk-ant-..." autocomplete="off"></label>
+    <button id="chat-key-save" class="primary">Opslaan</button> <button id="chat-key-del">Verwijderen</button>
+    <p class="note">De key wordt alleen lokaal bewaard in <code>data/secrets.json</code> (niet in git). Maak er een aan op
+      <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">platform.claude.com</a>, of meld je
+      in een terminal aan met <code>ant auth login</code> (dan is geen key nodig). Gebruik wordt via je Claude Console-account afgerekend.</p>
+    <p class="note"><b>Zonder extra kosten:</b> gebruik je gewone Claude-abonnement via de Claude-desktopapp. Voer één keer
+      <code>chess-insights mcp install</code> uit en stel je vragen in een gewone Claude-chat.</p>
+  </div>
+  <div id="chat-log"></div>
+  <form id="chat-form"><textarea id="chat-input" rows="2" placeholder="Bv. Waarom verlies ik zo vaak met zwart tegen 1.d4?"></textarea>
+    <button class="primary" id="chat-send">Stuur</button></form>
+</aside>
 
 <script>
 "use strict";
@@ -275,9 +320,10 @@ function lineChart(el, series, {yFmt = (v) => fmt(v, 0), height = 300, extra = (
 // ------------------------------------------------------------------ api
 async function api(path, opts) {
   const r = await fetch(path, opts);
-  if (!r.ok) throw new Error(`${path}: ${r.status}`);
+  if (!r.ok) { let msg = `${path}: ${r.status}`; try { msg = (await r.json()).error || msg; } catch {} throw new Error(msg); }
   return r.json();
 }
+const post = (path, body) => api(path, {method: "POST", headers: {"Content-Type": "application/json", "X-Schaaktool": "1"}, body: JSON.stringify(body)});
 const qs = () => new URLSearchParams(Object.entries(state.f).filter(([, v]) => v)).toString();
 
 function readHash() {
@@ -446,9 +492,11 @@ function renderLessons(s) {
       <div class="mv">${x.move_no}. ${esc(x.san)} <span class="note">beter: ${esc(x.best || "?")}</span></div>
       <div class="note">winstkans −${x.drop} pp ${IN_PH[x.phase]}${x.max_wp >= 85 ? `, stond eerder op ${x.max_wp}% winstkans` : ""}</div>
       <div>${(x.motifs || []).map((m) => `<span class="pill">${esc(m)}</span>`).join("")}</div>
-      <div class="act"><a href="${esc(x.url)}" target="_blank" rel="noopener">Partij openen ↗</a>
+      <div class="act"><span><a href="${esc(x.url)}" target="_blank" rel="noopener">Partij openen ↗</a> ·
+        <button class="link ask" data-q="${esc(`Leg mijn partij ${x.id} tegen ${x.opponent} uit. Wat ging er mis bij ${x.move_no}. ${x.san} en hoe had ik in die stelling moeten denken?`)}">Vraag Claude</button></span>
         <label><input type="checkbox" data-id="${esc(x.id)}" ${done ? "checked" : ""}> geanalyseerd</label></div></div>`;
   }).join("");
+  document.querySelectorAll("#lesson-list .ask").forEach((b) => b.addEventListener("click", () => chatAsk(b.dataset.q)));
   document.querySelectorAll("#lesson-list input[type=checkbox]").forEach((cb) => cb.addEventListener("change", () => {
     cb.checked ? localStorage.setItem(doneKey(cb.dataset.id), new Date().toISOString()) : localStorage.removeItem(doneKey(cb.dataset.id));
     renderLessons(state.data);
@@ -480,7 +528,9 @@ function renderGames() {
       <td>${esc(g.opponent)} <span class="note">${g.opp_rating ?? ""}</span></td><td class="${g.result}">${RES[g.result]}</td>
       <td class="note">${esc(g.opening)}</td><td class="n">${fmt(g.accuracy)}</td><td class="n">${g.blunders}</td><td class="n">${g.mistakes}</td>
       <td class="note">${g.worst ? `${g.worst.move_no}. ${esc(g.worst.san)} (−${g.worst.drop} pp, beter ${esc(g.worst.best || "?")})` : ""}</td>
-      <td><a href="${esc(g.url)}" target="_blank" rel="noopener">↗</a></td></tr>`).join("");
+      <td style="white-space:nowrap"><a href="${esc(g.url)}" target="_blank" rel="noopener">↗</a>
+        <button class="link ask" title="Vraag Claude over deze partij" data-q="${esc(`Analyseer mijn partij ${g.id} tegen ${g.opponent} (${g.date}). Wat waren de kritieke momenten?`)}">?</button></td></tr>`).join("");
+  document.querySelectorAll("#game-table .ask").forEach((b) => b.addEventListener("click", () => chatAsk(b.dataset.q)));
   $("#games-note").innerHTML = `${Math.min(state.show, rows.length)} van de ${state.data.n_games.toLocaleString("nl-BE")} partijen in deze selectie (klik op een kolomkop om te sorteren).` +
     (state.show < rows.length ? ' <button id="more">Toon meer</button>' : "");
   const more = $("#more"); if (more) more.addEventListener("click", () => { state.show += 100; renderGames(); });
@@ -513,7 +563,7 @@ async function pollSync() {
   renderSync(st);
   if (!st.running) { clearInterval(polling); polling = null; await loadMeta(); refresh(); }
 }
-$("#syncbtn").addEventListener("click", async () => renderSync(await api("/api/sync", {method: "POST"})));
+$("#syncbtn").addEventListener("click", async () => renderSync(await post("/api/sync", {})));
 
 // ------------------------------------------------------------------ wiring
 for (const k of ["period", "tc", "color", "family", "phase"])
@@ -525,6 +575,97 @@ document.querySelectorAll("#metric button").forEach((b) => b.addEventListener("c
 $("#hide-done").addEventListener("change", () => renderLessons(state.data));
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => state.data && state.data.n_games && renderProgress(), 150); });
 setInterval(async () => { if (!polling) renderSync(await api("/api/sync")); }, 60000);
+
+
+// ------------------------------------------------------------------ Claude chat
+function mdToHtml(src) {
+  const blocks = String(src).split(/```/);
+  return blocks.map((part, i) => {
+    if (i % 2) return `<pre>${esc(part.replace(/^\w*\n/, ""))}</pre>`;
+    const inline = (t) => esc(t)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+    let html = "", list = null;
+    const close = () => { if (list) { html += `</${list}>`; list = null; } };
+    for (const line of part.split("\n")) {
+      let m;
+      if ((m = line.match(/^\s*[-*•]\s+(.*)/))) { if (list !== "ul") { close(); html += "<ul>"; list = "ul"; } html += `<li>${inline(m[1])}</li>`; }
+      else if ((m = line.match(/^\s*\d+[.)]\s+(.*)/))) { if (list !== "ol") { close(); html += "<ol>"; list = "ol"; } html += `<li>${inline(m[1])}</li>`; }
+      else if ((m = line.match(/^#{1,6}\s+(.*)/))) { close(); html += `<h4>${inline(m[1])}</h4>`; }
+      else if (line.trim() === "") { close(); }
+      else { close(); html += `<p>${inline(line)}</p>`; }
+    }
+    close();
+    return html;
+  }).join("");
+}
+
+const TOOL_NL = {get_overview: "statistieken", list_games: "partijen zoeken", get_game: "partij bekijken",
+  get_openings: "openingen", get_instructive_games: "leerzame partijen", get_training_plan: "trainingsplan"};
+const chat = {conv: sessionStorage.getItem("ci-conv"), log: JSON.parse(sessionStorage.getItem("ci-log") || "[]"), busy: false};
+function saveChat() { sessionStorage.setItem("ci-log", JSON.stringify(chat.log.slice(-60))); chat.conv ? sessionStorage.setItem("ci-conv", chat.conv) : sessionStorage.removeItem("ci-conv"); }
+function renderChat(steps) {
+  const el = $("#chat-log");
+  if (!chat.log.length && !steps) {
+    const sug = ["Wat is mijn grootste zwakte en hoe train ik die?", "Waarom verlies ik punten in de Queens Pawn Opening met zwart?",
+                 "Bespreek mijn laatste verliespartij in rapid.", "Hoe is mijn blitz geëvolueerd de laatste 6 maanden?"];
+    el.innerHTML = `<div class="msg bot"><p>Stel een vraag over je partijen. Claude kan je statistieken, openingen en elke partij zet voor zet bekijken.</p></div>
+      <div class="sugg">${sug.map((q) => `<button data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>`;
+    el.querySelectorAll(".sugg button").forEach((b) => b.addEventListener("click", () => chatAsk(b.dataset.q)));
+    return;
+  }
+  el.innerHTML = chat.log.map((m) => m.role === "user" ? `<div class="msg user">${esc(m.text)}</div>`
+    : m.role === "error" ? `<div class="msg err">${mdToHtml(m.text)}</div>` : `<div class="msg bot">${mdToHtml(m.text)}</div>`).join("") +
+    (steps ? `<div class="steps">${steps.length ? steps.map((s) => `<div>${esc(TOOL_NL[s.tool] || s.tool)}${s.input && s.input.game_id ? " " + esc(s.input.game_id) : ""}</div>`).join("") : ""}<div>Claude denkt na…</div></div>` : "");
+  el.scrollTop = el.scrollHeight;
+}
+async function chatStatus() {
+  const st = await api("/api/claude/status");
+  const src = {key: "API-key opgeslagen in de app.", env: "API-key uit omgevingsvariabele."}[st.source] ||
+    "Geen key opgeslagen. Werkt alleen als je met <code>ant auth login</code> bent aangemeld.";
+  $("#chat-cred").innerHTML = `<b>Aanmelding:</b> ${src}${st.sdk ? "" : " <span class='loss'>Python-pakket 'anthropic' ontbreekt: herstart via start.bat/start.sh.</span>"}<br><span class="note">Model: ${esc(st.model)}</span>`;
+  return st;
+}
+function openChat(open = true) {
+  $("#chat").classList.toggle("open", open); $("#chat-open").style.display = open ? "none" : "";
+  if (open) { renderChat(); chatStatus().then((st) => { if (!st.source && !chat.log.length) $("#chat-settings").classList.add("open"); }); $("#chat-input").focus(); }
+}
+async function chatAsk(q) {
+  q = (q || "").trim();
+  if (!q || chat.busy) return;
+  openChat(true);
+  chat.busy = true; $("#chat-send").disabled = true;
+  chat.log.push({role: "user", text: q}); saveChat(); renderChat([]);
+  try {
+    let job = await post("/api/chat", {conversation_id: chat.conv, question: q, filters: state.f});
+    chat.conv = job.conversation_id;
+    while (job.status === "running") {
+      renderChat(job.steps);
+      await new Promise((r) => setTimeout(r, 1000));
+      job = await api("/api/chat/" + job.id);
+    }
+    if (job.status === "done") chat.log.push({role: "bot", text: job.reply});
+    else { chat.log.push({role: "error", text: job.error}); if (job.error_kind === "auth") $("#chat-settings").classList.add("open"); }
+  } catch (e) {
+    chat.log.push({role: "error", text: "Kon Claude niet bereiken: " + e.message});
+  }
+  chat.busy = false; $("#chat-send").disabled = false; saveChat(); renderChat();
+}
+$("#chat-open").addEventListener("click", () => openChat(true));
+$("#chat-close").addEventListener("click", () => openChat(false));
+$("#chat-gear").addEventListener("click", () => { $("#chat-settings").classList.toggle("open"); chatStatus(); });
+$("#chat-new").addEventListener("click", () => { if (chat.busy) return; chat.conv = null; chat.log = []; saveChat(); renderChat(); });
+$("#chat-form").addEventListener("submit", (e) => { e.preventDefault(); const q = $("#chat-input").value; $("#chat-input").value = ""; chatAsk(q); });
+$("#chat-input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#chat-form").requestSubmit(); } });
+async function saveKey(key) {
+  try { await post("/api/claude/key", {key}); $("#chat-key").value = ""; await chatStatus(); if (key) $("#chat-settings").classList.remove("open"); }
+  catch (e) { $("#chat-cred").innerHTML = `<span class="loss">${esc(e.message)}</span>`; }
+}
+$("#chat-key-save").addEventListener("click", () => saveKey($("#chat-key").value.trim()));
+$("#chat-key-del").addEventListener("click", () => saveKey(""));
 
 readHash();
 loadMeta().then(refresh);

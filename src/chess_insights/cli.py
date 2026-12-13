@@ -138,6 +138,14 @@ def cmd_shortcut(args) -> None:
     print(create())
 
 
+def cmd_mcp(args) -> None:
+    from . import mcp_server
+    if args.action == "install":
+        print(mcp_server.install(args.data))
+    else:
+        mcp_server.serve(args.data)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="chess-insights",
                                 description="Analyseer je eigen schaakpartijen met Stockfish.")
@@ -197,6 +205,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp.set_defaults(func=cmd_schedule)
     sp = sub.add_parser("shortcut", help="snelkoppeling met icoon op het bureaublad maken")
     sp.set_defaults(func=cmd_shortcut)
+    sp = sub.add_parser("mcp", help="MCP-server voor Claude Desktop / Claude Code")
+    sp.add_argument("action", nargs="?", default="serve", choices=["serve", "install"])
+    sp.add_argument("--data", type=Path, default=Path("data"), help="datamap (default: data)")
+    sp.set_defaults(func=cmd_mcp)
     return p
 
 

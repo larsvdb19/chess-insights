@@ -318,8 +318,17 @@ def _icon_png() -> bytes:
     return resources.files("chess_insights").joinpath("web/icon.png").read_bytes()
 
 
-def make_handler(store: Store, syncer: Syncer, user: str):
+def _claude_status(store: Store) -> dict:
+    from . import assistant
+    return {"sdk": assistant.sdk_available(), "source": assistant.credential_source(store.data),
+            "model": assistant.MODEL}
+
+
+def make_handler(store: Store, syncer: Syncer, user: str, chat=None):
     _STORES[id(store)] = store
+    if chat is None:
+        from .assistant import Chat
+        chat = Chat(store, user)
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "chess-insights"
@@ -369,12 +378,60 @@ def make_handler(store: Store, syncer: Syncer, user: str):
                 return self._json(game_list(rows, q.get("phase"), int(q.get("limit", 200))))
             if url.path == "/api/sync":
                 return self._json(syncer.status())
+            if url.path == "/api/claude/status":
+                return self._json(_claude_status(store))
+            if url.path.startswith("/api/chat/"):
+                job = chat.job(url.path.rsplit("/", 1)[-1])
+                return self._json(job) if job else self._json({"error": "onbekend"}, 404)
             self._json({"error": "not found"}, 404)
 
+        def _same_origin(self) -> bool:
+            """Block cross-site requests: another web page must not be able to
+            start syncs or spend Claude credits through this local server."""
+            if self.headers.get("X-Schaaktool") != "1":
+                return False
+            origin = self.headers.get("Origin")
+            if not origin:
+                return True
+            host = urlparse(origin).hostname
+            return host in ("localhost", "127.0.0.1") and \
+                urlparse(origin).port == self.server.server_address[1]
+
+        def _body(self) -> dict:
+            n = int(self.headers.get("Content-Length") or 0)
+            if n > 100_000:
+                raise ValueError("te groot")
+            data = json.loads(self.rfile.read(n) or b"{}") if n else {}
+            if not isinstance(data, dict):
+                raise ValueError("verwacht een JSON-object")
+            return data
+
         def do_POST(self):  # noqa: N802
-            if urlparse(self.path).path == "/api/sync":
+            from . import assistant
+            if not self._same_origin():
+                return self._json({"error": "forbidden"}, 403)
+            path = urlparse(self.path).path
+            try:
+                body = self._body()
+            except (ValueError, json.JSONDecodeError) as exc:
+                return self._json({"error": str(exc)}, 400)
+            if path == "/api/sync":
                 started = syncer.start_now()
                 return self._json({"started": started, **syncer.status()})
+            if path == "/api/claude/key":
+                key = str(body.get("key") or "").strip()
+                if key and not key.startswith("sk-ant-"):
+                    return self._json({"error": "Dit lijkt geen Anthropic API-key (sk-ant-...)."}, 400)
+                assistant.save_key(store.data, key or None)
+                return self._json(_claude_status(store))
+            if path == "/api/chat":
+                store.reload()
+                try:
+                    job = chat.ask(body.get("conversation_id"), str(body.get("question") or ""),
+                                   body.get("filters") if isinstance(body.get("filters"), dict) else None)
+                except (ValueError, RuntimeError) as exc:
+                    return self._json({"error": str(exc)}, 409)
+                return self._json(job)
             self._json({"error": "not found"}, 404)
 
     return Handler
