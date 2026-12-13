@@ -113,8 +113,14 @@ def cmd_sync(args) -> None:
 
 def cmd_serve(args) -> None:
     from .app import serve
-    serve(_user(args), args.data, host=args.host, port=args.port, every_h=args.every,
-          open_browser=not args.no_browser, **_sync_kwargs(args))
+    user, kwargs = _user(args), _sync_kwargs(args)
+    try:
+        engine.find_stockfish(kwargs["stockfish"])
+    except FileNotFoundError:
+        print("Let op: Stockfish niet gevonden. Het dashboard werkt, maar nieuwe partijen worden "
+              "pas geanalyseerd als je één keer start met --stockfish <pad naar stockfish>.")
+    serve(user, args.data, host=args.host, port=args.port, every_h=args.every,
+          open_browser=not args.no_browser, **kwargs)
 
 
 def cmd_schedule(args) -> None:

@@ -15,8 +15,4 @@ if [ ! -f .venv/.installed ] || [ pyproject.toml -nt .venv/.installed ]; then
   .venv/bin/python -m pip install -q -e .
   touch .venv/.installed
 fi
-if ! command -v stockfish >/dev/null && [ ! -x /usr/games/stockfish ] && [ -z "${STOCKFISH_PATH:-}" ]; then
-  echo "Let op: Stockfish niet gevonden (macOS: brew install stockfish, Linux: sudo apt install stockfish)."
-  echo "Het dashboard werkt, maar nieuwe partijen worden pas geanalyseerd zodra Stockfish er is."
-fi
 exec .venv/bin/chess-insights serve "$@"
