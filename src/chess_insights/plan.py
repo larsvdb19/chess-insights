@@ -89,6 +89,10 @@ def build_plan(s: dict) -> dict:
                 action = ("De opening zelf gaat redelijk; leer de typische middenspelplannen "
                           "(bekijk 5 masterpartijen in deze structuur) of overweeg een "
                           "solidere variant.")
+            weak = [x for x in o.get("move_lines", []) if x["score"] < o["score"]]
+            if weak:
+                w = weak[0]
+                why += f". Grootste probleem: {w['line']} ({w['games']} partijen, {w['score']}%)"
             openings.append({"name": o["family"], "color": o["color"], "why": why,
                              "action": action, "lines": o["top_lines"]})
     best = [o for o in sorted(s["openings"], key=lambda o: -o["vs_expected"])
@@ -100,7 +104,7 @@ def build_plan(s: dict) -> dict:
             themes.append({"motif": motif, "count": n, "advice": MOTIF_ADVICE[motif]})
 
     week = [
-        ("Ma", "30 min tactiek op je zwakste thema's (zie punt 2) + 1 rapid-partij 15+10."),
+        ("Ma", "30 min tactiek op je zwakste thema's (zie punt 2) + 1 rapidpartij 15+10."),
         ("Di", "30 min eindspeltraining (torens- en pionneneindspelen) + analyse 1 leerzame "
                "partij uit de lijst, eerst zónder engine."),
         ("Wo", "Openingswerk: 30 min op de openingen die je moet bijstellen."),

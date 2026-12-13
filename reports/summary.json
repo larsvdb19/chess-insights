@@ -1,0 +1,2119 @@
+{
+  "n_games": 3196,
+  "overview": {
+    "games": 3196,
+    "win": 1608,
+    "draw": 203,
+    "loss": 1385,
+    "score": 53.5,
+    "vs_expected": 36.8,
+    "accuracy": 89.3,
+    "acpl": 46.2,
+    "first": "2024-12-13",
+    "last": "2026-11-29"
+  },
+  "by_time_class": {
+    "blitz": {
+      "games": 2597,
+      "win": 1271,
+      "draw": 165,
+      "loss": 1161,
+      "score": 52.1,
+      "vs_expected": 20.6,
+      "accuracy": 89.3,
+      "acpl": 45.4
+    },
+    "bullet": {
+      "games": 366,
+      "win": 178,
+      "draw": 23,
+      "loss": 165,
+      "score": 51.8,
+      "vs_expected": 8.2,
+      "accuracy": 87.6,
+      "acpl": 60.8
+    },
+    "rapid": {
+      "games": 175,
+      "win": 109,
+      "draw": 13,
+      "loss": 53,
+      "score": 66.0,
+      "vs_expected": 3.5,
+      "accuracy": 91.2,
+      "acpl": 36.1
+    },
+    "daily": {
+      "games": 58,
+      "win": 50,
+      "draw": 2,
+      "loss": 6,
+      "score": 87.9,
+      "vs_expected": 4.4,
+      "accuracy": 93.9,
+      "acpl": 22.5
+    }
+  },
+  "by_color": {
+    "black": {
+      "games": 1601,
+      "win": 804,
+      "draw": 107,
+      "loss": 690,
+      "score": 53.6,
+      "vs_expected": 16.6,
+      "accuracy": 89.1,
+      "acpl": 47.4
+    },
+    "white": {
+      "games": 1595,
+      "win": 804,
+      "draw": 96,
+      "loss": 695,
+      "score": 53.4,
+      "vs_expected": 20.2,
+      "accuracy": 89.4,
+      "acpl": 45.1
+    }
+  },
+  "by_platform": {
+    "chesscom": {
+      "games": 3167,
+      "win": 1599,
+      "draw": 203,
+      "loss": 1365,
+      "score": 53.7,
+      "vs_expected": 33.3,
+      "accuracy": 89.3,
+      "acpl": 46.3
+    },
+    "lichess": {
+      "games": 29,
+      "win": 9,
+      "draw": 0,
+      "loss": 20,
+      "score": 31.0,
+      "vs_expected": 3.5,
+      "accuracy": 88.8,
+      "acpl": 40.0
+    }
+  },
+  "openings": [
+    {
+      "games": 134,
+      "win": 59,
+      "draw": 8,
+      "loss": 67,
+      "score": 47.0,
+      "vs_expected": -7.2,
+      "accuracy": 88.5,
+      "acpl": 51.1,
+      "color": "black",
+      "family": "Queens Pawn Opening",
+      "opening_acpl": 27.6,
+      "opening_errors": 0.81,
+      "per_game_vs_exp": -0.054,
+      "top_lines": [
+        "Queens Pawn Opening",
+        "Queens Pawn Opening Krause",
+        "Queens Pawn Opening Chigorin Variation"
+      ],
+      "move_lines": [
+        {
+          "line": "1.d4 d5 2.Nf3 Nf6",
+          "games": 21,
+          "score": 42.9
+        },
+        {
+          "line": "1.d4 d5 2.e3 c5",
+          "games": 9,
+          "score": 44.4
+        },
+        {
+          "line": "1.d4 d5 2.Bf4 Nf6",
+          "games": 9,
+          "score": 61.1
+        }
+      ]
+    },
+    {
+      "games": 68,
+      "win": 26,
+      "draw": 10,
+      "loss": 32,
+      "score": 45.6,
+      "vs_expected": -3.6,
+      "accuracy": 87.8,
+      "acpl": 53.7,
+      "color": "black",
+      "family": "English Opening",
+      "opening_acpl": 30.5,
+      "opening_errors": 1.71,
+      "per_game_vs_exp": -0.053,
+      "top_lines": [
+        "English Opening Kings English Variation",
+        "English Opening Reversed Sicilian Variation",
+        "English Opening Kings English"
+      ],
+      "move_lines": [
+        {
+          "line": "1.c4 e5 2.Nc3 Nf6",
+          "games": 15,
+          "score": 26.7
+        },
+        {
+          "line": "1.c4 e5 2.g3 c6",
+          "games": 15,
+          "score": 43.3
+        },
+        {
+          "line": "1.c4 e5 2.Nc3 c6",
+          "games": 13,
+          "score": 61.5
+        }
+      ]
+    },
+    {
+      "games": 40,
+      "win": 17,
+      "draw": 1,
+      "loss": 22,
+      "score": 43.8,
+      "vs_expected": -3.5,
+      "accuracy": 88.7,
+      "acpl": 48.8,
+      "color": "white",
+      "family": "Philidor Defense",
+      "opening_acpl": 29.5,
+      "opening_errors": 1.51,
+      "per_game_vs_exp": -0.087,
+      "top_lines": [
+        "Philidor Defense Exchange Variation",
+        "Philidor Defense",
+        "Philidor Defense Exchange"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.Nf3 d6",
+          "games": 39,
+          "score": 42.3
+        }
+      ]
+    },
+    {
+      "games": 91,
+      "win": 44,
+      "draw": 5,
+      "loss": 42,
+      "score": 51.1,
+      "vs_expected": -3.3,
+      "accuracy": 90.5,
+      "acpl": 40.8,
+      "color": "black",
+      "family": "Queens Gambit",
+      "opening_acpl": 22.5,
+      "opening_errors": 0.74,
+      "per_game_vs_exp": -0.036,
+      "top_lines": [
+        "Queens Gambit Declined Semi Slav Defense Accelerated Move Order",
+        "Queens Gambit Declined Charousek",
+        "Queens Gambit Declined Modern"
+      ],
+      "move_lines": [
+        {
+          "line": "1.d4 d5 2.c4 e6",
+          "games": 73,
+          "score": 52.7
+        }
+      ]
+    },
+    {
+      "games": 16,
+      "win": 6,
+      "draw": 0,
+      "loss": 10,
+      "score": 37.5,
+      "vs_expected": -2.6,
+      "accuracy": 86.1,
+      "acpl": 62.7,
+      "color": "black",
+      "family": "French Defense",
+      "opening_acpl": 47.8,
+      "opening_errors": 3.89,
+      "per_game_vs_exp": -0.163,
+      "top_lines": [
+        "French Defense Rubinstein Variation",
+        "French Defense Normal Variation",
+        "French Defense Advance Paulsen Attack"
+      ],
+      "move_lines": []
+    },
+    {
+      "games": 66,
+      "win": 29,
+      "draw": 6,
+      "loss": 31,
+      "score": 48.5,
+      "vs_expected": -2.4,
+      "accuracy": 88.9,
+      "acpl": 45.5,
+      "color": "black",
+      "family": "Vienna Game",
+      "opening_acpl": 29.2,
+      "opening_errors": 0.9,
+      "per_game_vs_exp": -0.036,
+      "top_lines": [
+        "Vienna Game Max Lange Defense",
+        "Vienna Game Max Lange Vienna Gambit",
+        "Vienna Game Max Lange Paulsen Variation"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.Bc4 Bc5",
+          "games": 8,
+          "score": 37.5
+        },
+        {
+          "line": "1.e4 e5 2.Nc3 Nc6",
+          "games": 55,
+          "score": 49.1
+        }
+      ]
+    },
+    {
+      "games": 30,
+      "win": 12,
+      "draw": 3,
+      "loss": 15,
+      "score": 45.0,
+      "vs_expected": -2.1,
+      "accuracy": 88.6,
+      "acpl": 55.8,
+      "color": "black",
+      "family": "Bishops Opening",
+      "opening_acpl": 33.1,
+      "opening_errors": 2.17,
+      "per_game_vs_exp": -0.07,
+      "top_lines": [
+        "Bishops Opening Boi Variation",
+        "Bishops Opening Berlin Vienna Hybrid Variation",
+        "Bishops Opening Berlin Defense"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.Bc4 Bc5",
+          "games": 24,
+          "score": 47.9
+        }
+      ]
+    },
+    {
+      "games": 23,
+      "win": 9,
+      "draw": 0,
+      "loss": 14,
+      "score": 39.1,
+      "vs_expected": -1.9,
+      "accuracy": 87.0,
+      "acpl": 53.9,
+      "color": "white",
+      "family": "Nimzowitsch Defense",
+      "opening_acpl": 31.5,
+      "opening_errors": 1.5,
+      "per_game_vs_exp": -0.083,
+      "top_lines": [
+        "Nimzowitsch Defense",
+        "Nimzowitsch Defense Declined Williams",
+        "Nimzowitsch Defense Scandinavian Advance Variation"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 d5 2.exd5 Qxd5",
+          "games": 6,
+          "score": 33.3
+        }
+      ]
+    },
+    {
+      "games": 15,
+      "win": 5,
+      "draw": 1,
+      "loss": 9,
+      "score": 36.7,
+      "vs_expected": -1.7,
+      "accuracy": 90.2,
+      "acpl": 42.7,
+      "color": "black",
+      "family": "Catalan Opening",
+      "opening_acpl": 18.1,
+      "opening_errors": 0.0,
+      "per_game_vs_exp": -0.113,
+      "top_lines": [
+        "Catalan Opening",
+        "Catalan Opening Closed",
+        "Catalan Opening Open"
+      ],
+      "move_lines": [
+        {
+          "line": "1.d4 d5 2.c4 e6",
+          "games": 10,
+          "score": 45.0
+        }
+      ]
+    },
+    {
+      "games": 32,
+      "win": 14,
+      "draw": 0,
+      "loss": 18,
+      "score": 43.8,
+      "vs_expected": -1.7,
+      "accuracy": 85.8,
+      "acpl": 65.0,
+      "color": "black",
+      "family": "Nimzowitsch Larsen Attack",
+      "opening_acpl": 41.3,
+      "opening_errors": 2.48,
+      "per_game_vs_exp": -0.053,
+      "top_lines": [
+        "Nimzowitsch Larsen Attack Modern Variation",
+        "Nimzowitsch Larsen Attack Classical Variation"
+      ],
+      "move_lines": [
+        {
+          "line": "1.b3 e5 2.Bb2 Nc6",
+          "games": 9,
+          "score": 33.3
+        },
+        {
+          "line": "1.b3 e5 2.Bb2 f6",
+          "games": 7,
+          "score": 42.9
+        },
+        {
+          "line": "1.b3 e5 2.Bb2 d6",
+          "games": 7,
+          "score": 57.1
+        }
+      ]
+    },
+    {
+      "games": 36,
+      "win": 14,
+      "draw": 6,
+      "loss": 16,
+      "score": 47.2,
+      "vs_expected": -1.2,
+      "accuracy": 89.6,
+      "acpl": 45.5,
+      "color": "white",
+      "family": "Alekhines Defense",
+      "opening_acpl": 25.7,
+      "opening_errors": 1.32,
+      "per_game_vs_exp": -0.033,
+      "top_lines": [
+        "Alekhines Defense Exchange Variation",
+        "Alekhines Defense Scandinavian Variation",
+        "Alekhines Defense Exchange"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 d5 2.exd5 Nf6",
+          "games": 8,
+          "score": 37.5
+        },
+        {
+          "line": "1.e4 Nf6 2.e5 Nd5",
+          "games": 24,
+          "score": 45.8
+        }
+      ]
+    },
+    {
+      "games": 39,
+      "win": 17,
+      "draw": 4,
+      "loss": 18,
+      "score": 48.7,
+      "vs_expected": -1.2,
+      "accuracy": 88.7,
+      "acpl": 49.7,
+      "color": "white",
+      "family": "Pirc Defense",
+      "opening_acpl": 26.1,
+      "opening_errors": 0.24,
+      "per_game_vs_exp": -0.031,
+      "top_lines": [
+        "Pirc Defense",
+        "Pirc Defense Main Line",
+        "Pirc Defense Maroczy Defense"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 d6 2.d4 Nf6",
+          "games": 18,
+          "score": 36.1
+        }
+      ]
+    },
+    {
+      "games": 20,
+      "win": 8,
+      "draw": 3,
+      "loss": 9,
+      "score": 47.5,
+      "vs_expected": -1.1,
+      "accuracy": 87.3,
+      "acpl": 59.2,
+      "color": "black",
+      "family": "Reti Opening",
+      "opening_acpl": 33.0,
+      "opening_errors": 1.23,
+      "per_game_vs_exp": -0.055,
+      "top_lines": [
+        "Reti Opening",
+        "Reti Opening Nimzowitsch Larsen Attack",
+        "Reti Opening Old Indian Attack"
+      ],
+      "move_lines": []
+    },
+    {
+      "games": 73,
+      "win": 36,
+      "draw": 1,
+      "loss": 36,
+      "score": 50.0,
+      "vs_expected": -0.6,
+      "accuracy": 87.6,
+      "acpl": 55.6,
+      "color": "black",
+      "family": "Kings Gambit",
+      "opening_acpl": 40.9,
+      "opening_errors": 2.29,
+      "per_game_vs_exp": -0.008,
+      "top_lines": [
+        "Kings Gambit Accepted Modern Abbazia Defense",
+        "Kings Gambit Accepted Modern Defense",
+        "Kings Gambit Declined Falkbeer Countergambit"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.f4 Nc6",
+          "games": 6,
+          "score": 33.3
+        },
+        {
+          "line": "1.e4 e5 2.f4 d5",
+          "games": 66,
+          "score": 52.3
+        }
+      ]
+    },
+    {
+      "games": 103,
+      "win": 51,
+      "draw": 6,
+      "loss": 46,
+      "score": 52.4,
+      "vs_expected": -0.1,
+      "accuracy": 89.2,
+      "acpl": 47.9,
+      "color": "white",
+      "family": "Scandinavian Defense",
+      "opening_acpl": 30.0,
+      "opening_errors": 1.24,
+      "per_game_vs_exp": -0.001,
+      "top_lines": [
+        "Scandinavian Defense Mieses Kotrc Variation",
+        "Scandinavian Defense Mieses Kotrc Main Line",
+        "Scandinavian Defense Modern Marshall Variation"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 d5 2.exd5 Qxd5",
+          "games": 68,
+          "score": 50.7
+        },
+        {
+          "line": "1.e4 d5 2.exd5 Nf6",
+          "games": 27,
+          "score": 53.7
+        }
+      ]
+    },
+    {
+      "games": 33,
+      "win": 16,
+      "draw": 2,
+      "loss": 15,
+      "score": 51.5,
+      "vs_expected": 0.1,
+      "accuracy": 87.6,
+      "acpl": 53.6,
+      "color": "white",
+      "family": "Owens Defense",
+      "opening_acpl": 33.1,
+      "opening_errors": 0.81,
+      "per_game_vs_exp": 0.003,
+      "top_lines": [
+        "Owens Defense"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 b6 2.d4 Bb7",
+          "games": 25,
+          "score": 56.0
+        }
+      ]
+    },
+    {
+      "games": 15,
+      "win": 7,
+      "draw": 1,
+      "loss": 7,
+      "score": 50.0,
+      "vs_expected": 0.1,
+      "accuracy": 90.1,
+      "acpl": 44.3,
+      "color": "black",
+      "family": "Colle System",
+      "opening_acpl": 28.9,
+      "opening_errors": 1.65,
+      "per_game_vs_exp": 0.007,
+      "top_lines": [
+        "Colle System",
+        "Colle System Traditional Line",
+        "Colle System Traditional"
+      ],
+      "move_lines": [
+        {
+          "line": "1.d4 d5 2.Nf3 Nf6",
+          "games": 6,
+          "score": 75.0
+        }
+      ]
+    },
+    {
+      "games": 308,
+      "win": 154,
+      "draw": 21,
+      "loss": 133,
+      "score": 53.4,
+      "vs_expected": 0.4,
+      "accuracy": 89.7,
+      "acpl": 42.5,
+      "color": "white",
+      "family": "Ruy Lopez",
+      "opening_acpl": 23.9,
+      "opening_errors": 1.03,
+      "per_game_vs_exp": 0.001,
+      "top_lines": [
+        "Ruy Lopez Opening Berlin Defense",
+        "Ruy Lopez Opening Old Steinitz Defense",
+        "Ruy Lopez Opening Classical Central Variation"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.Nf3 Nc6",
+          "games": 306,
+          "score": 53.4
+        }
+      ]
+    },
+    {
+      "games": 14,
+      "win": 7,
+      "draw": 1,
+      "loss": 6,
+      "score": 53.6,
+      "vs_expected": 0.6,
+      "accuracy": 89.6,
+      "acpl": 41.1,
+      "color": "black",
+      "family": "Birds Opening",
+      "opening_acpl": 29.1,
+      "opening_errors": 0.61,
+      "per_game_vs_exp": 0.043,
+      "top_lines": [
+        "Birds Opening Dutch Variation",
+        "Birds Opening Dutch Lasker Variation",
+        "Birds Opening Dutch"
+      ],
+      "move_lines": [
+        {
+          "line": "1.f4 d5 2.Nf3 f6",
+          "games": 6,
+          "score": 58.3
+        }
+      ]
+    },
+    {
+      "games": 12,
+      "win": 6,
+      "draw": 1,
+      "loss": 5,
+      "score": 54.2,
+      "vs_expected": 0.6,
+      "accuracy": 89.0,
+      "acpl": 43.2,
+      "color": "black",
+      "family": "Polish Opening",
+      "opening_acpl": 34.1,
+      "opening_errors": 1.39,
+      "per_game_vs_exp": 0.05,
+      "top_lines": [
+        "Polish Opening Czech Defense",
+        "Polish Opening",
+        "Polish Opening Bugayev Attack"
+      ],
+      "move_lines": [
+        {
+          "line": "1.b4 e5 2.Bb2 d6",
+          "games": 8,
+          "score": 37.5
+        }
+      ]
+    },
+    {
+      "games": 14,
+      "win": 7,
+      "draw": 2,
+      "loss": 5,
+      "score": 57.1,
+      "vs_expected": 0.6,
+      "accuracy": 90.7,
+      "acpl": 39.4,
+      "color": "black",
+      "family": "Slav Defense",
+      "opening_acpl": 21.7,
+      "opening_errors": 0.59,
+      "per_game_vs_exp": 0.043,
+      "top_lines": [
+        "Slav Defense Modern Triangle System",
+        "Slav Defense",
+        "Slav Defense Modern Triangle"
+      ],
+      "move_lines": [
+        {
+          "line": "1.d4 d5 2.c4 e6",
+          "games": 9,
+          "score": 44.4
+        }
+      ]
+    },
+    {
+      "games": 19,
+      "win": 11,
+      "draw": 0,
+      "loss": 8,
+      "score": 57.9,
+      "vs_expected": 0.8,
+      "accuracy": 87.8,
+      "acpl": 55.9,
+      "color": "black",
+      "family": "Danish Gambit",
+      "opening_acpl": 41.6,
+      "opening_errors": 2.86,
+      "per_game_vs_exp": 0.042,
+      "top_lines": [
+        "Danish Gambit Declined Sorensen Defense",
+        "Danish Gambit"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.d4 exd4",
+          "games": 18,
+          "score": 55.6
+        }
+      ]
+    },
+    {
+      "games": 14,
+      "win": 8,
+      "draw": 1,
+      "loss": 5,
+      "score": 60.7,
+      "vs_expected": 1.0,
+      "accuracy": 88.3,
+      "acpl": 47.3,
+      "color": "black",
+      "family": "Center Game",
+      "opening_acpl": 45.8,
+      "opening_errors": 2.52,
+      "per_game_vs_exp": 0.071,
+      "top_lines": [
+        "Center Game Accepted Normal Variation",
+        "Center Game Accepted Paulsen Attack",
+        "Center Game Accepted"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.d4 exd4",
+          "games": 14,
+          "score": 60.7
+        }
+      ]
+    },
+    {
+      "games": 73,
+      "win": 38,
+      "draw": 6,
+      "loss": 29,
+      "score": 56.2,
+      "vs_expected": 1.1,
+      "accuracy": 89.4,
+      "acpl": 44.5,
+      "color": "black",
+      "family": "Four Knights Game",
+      "opening_acpl": 25.1,
+      "opening_errors": 1.1,
+      "per_game_vs_exp": 0.015,
+      "top_lines": [
+        "Four Knights Game Scotch Variation",
+        "Four Knights Game Scotch Variation Accepted",
+        "Four Knights Game"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.Nf3 Nc6",
+          "games": 66,
+          "score": 56.1
+        },
+        {
+          "line": "1.e4 e5 2.Nc3 Nc6",
+          "games": 7,
+          "score": 57.1
+        }
+      ]
+    },
+    {
+      "games": 16,
+      "win": 11,
+      "draw": 1,
+      "loss": 4,
+      "score": 71.9,
+      "vs_expected": 1.3,
+      "accuracy": 91.0,
+      "acpl": 39.0,
+      "color": "white",
+      "family": "Scotch Game",
+      "opening_acpl": 17.5,
+      "opening_errors": 0.0,
+      "per_game_vs_exp": 0.081,
+      "top_lines": [
+        "Scotch Game",
+        "Scotch Game Classical Variation"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.Nf3 d6",
+          "games": 9,
+          "score": 72.2
+        }
+      ]
+    },
+    {
+      "games": 67,
+      "win": 33,
+      "draw": 2,
+      "loss": 32,
+      "score": 50.7,
+      "vs_expected": 1.5,
+      "accuracy": 88.4,
+      "acpl": 47.5,
+      "color": "white",
+      "family": "Modern Defense",
+      "opening_acpl": 26.6,
+      "opening_errors": 0.74,
+      "per_game_vs_exp": 0.022,
+      "top_lines": [
+        "Modern Defense with",
+        "Modern Defense Geller System",
+        "Modern Defense Three Pawns Attack"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 g6 2.d4 Bg7",
+          "games": 46,
+          "score": 55.4
+        }
+      ]
+    },
+    {
+      "games": 45,
+      "win": 23,
+      "draw": 5,
+      "loss": 17,
+      "score": 56.7,
+      "vs_expected": 1.6,
+      "accuracy": 90.3,
+      "acpl": 44.1,
+      "color": "white",
+      "family": "Petrov Defense",
+      "opening_acpl": 28.3,
+      "opening_errors": 1.88,
+      "per_game_vs_exp": 0.036,
+      "top_lines": [
+        "Petrovs Defense Classical Variation",
+        "Petrovs Defense Classical Attack Marshall Variation",
+        "Petrovs Defense Classical Attack"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.Nf3 Nf6",
+          "games": 45,
+          "score": 56.7
+        }
+      ]
+    },
+    {
+      "games": 13,
+      "win": 8,
+      "draw": 1,
+      "loss": 4,
+      "score": 65.4,
+      "vs_expected": 1.8,
+      "accuracy": 89.7,
+      "acpl": 46.8,
+      "color": "black",
+      "family": "Kings Fianchetto Opening",
+      "opening_acpl": 28.0,
+      "opening_errors": 0.64,
+      "per_game_vs_exp": 0.138,
+      "top_lines": [
+        "Kings Fianchetto Opening",
+        "Kings Fianchetto Opening Slav Formation",
+        "Kings Fianchetto Opening Catalan Formation"
+      ],
+      "move_lines": []
+    },
+    {
+      "games": 12,
+      "win": 9,
+      "draw": 0,
+      "loss": 3,
+      "score": 75.0,
+      "vs_expected": 2.0,
+      "accuracy": 90.2,
+      "acpl": 39.0,
+      "color": "white",
+      "family": "Queens Pawn Opening",
+      "opening_acpl": 18.5,
+      "opening_errors": 0.0,
+      "per_game_vs_exp": 0.167,
+      "top_lines": [
+        "Queens Pawn Opening Tartakower Variation",
+        "Queens Pawn Opening Mikenas Lithuanian Variation",
+        "Queens Pawn Opening Chigorin Variation"
+      ],
+      "move_lines": []
+    },
+    {
+      "games": 43,
+      "win": 25,
+      "draw": 1,
+      "loss": 17,
+      "score": 59.3,
+      "vs_expected": 2.6,
+      "accuracy": 86.9,
+      "acpl": 56.5,
+      "color": "black",
+      "family": "Kings Pawn Opening",
+      "opening_acpl": 36.2,
+      "opening_errors": 1.76,
+      "per_game_vs_exp": 0.06,
+      "top_lines": [
+        "Kings Pawn Opening Leonardis Variation",
+        "Kings Pawn Opening",
+        "Kings Pawn Opening Kings Knight Variation"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.d3 d5",
+          "games": 10,
+          "score": 50.0
+        },
+        {
+          "line": "1.e4 e5 2.Nf3 Nc6",
+          "games": 7,
+          "score": 100.0
+        }
+      ]
+    },
+    {
+      "games": 16,
+      "win": 10,
+      "draw": 3,
+      "loss": 3,
+      "score": 71.9,
+      "vs_expected": 2.8,
+      "accuracy": 90.6,
+      "acpl": 40.6,
+      "color": "black",
+      "family": "Ponziani Opening",
+      "opening_acpl": 25.9,
+      "opening_errors": 1.12,
+      "per_game_vs_exp": 0.175,
+      "top_lines": [
+        "Ponziani Opening",
+        "Ponziani Opening Steinitz Variation",
+        "Ponziani Opening Caro Gambit"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.Nf3 Nc6",
+          "games": 16,
+          "score": 71.9
+        }
+      ]
+    },
+    {
+      "games": 29,
+      "win": 16,
+      "draw": 3,
+      "loss": 10,
+      "score": 60.3,
+      "vs_expected": 3.0,
+      "accuracy": 88.1,
+      "acpl": 48.3,
+      "color": "black",
+      "family": "Indian Game",
+      "opening_acpl": 24.0,
+      "opening_errors": 0.28,
+      "per_game_vs_exp": 0.103,
+      "top_lines": [
+        "Indian Game Knights",
+        "Indian Game Knights Variation",
+        "Indian Game Tartakower"
+      ],
+      "move_lines": [
+        {
+          "line": "1.d4 d5 2.Nf3 Nf6",
+          "games": 7,
+          "score": 64.3
+        }
+      ]
+    },
+    {
+      "games": 207,
+      "win": 106,
+      "draw": 8,
+      "loss": 93,
+      "score": 53.1,
+      "vs_expected": 4.4,
+      "accuracy": 89.6,
+      "acpl": 46.3,
+      "color": "white",
+      "family": "Caro-Kann Defense",
+      "opening_acpl": 24.5,
+      "opening_errors": 0.9,
+      "per_game_vs_exp": 0.021,
+      "top_lines": [
+        "Caro Kann Defense Advance Tal",
+        "Caro Kann Defense Advance Tal Variation",
+        "Caro Kann Defense Advance Botvinnik Carls"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 c6 2.d4 d5",
+          "games": 188,
+          "score": 54.8
+        }
+      ]
+    },
+    {
+      "games": 138,
+      "win": 72,
+      "draw": 12,
+      "loss": 54,
+      "score": 56.5,
+      "vs_expected": 4.8,
+      "accuracy": 89.7,
+      "acpl": 43.5,
+      "color": "black",
+      "family": "Ruy Lopez",
+      "opening_acpl": 22.6,
+      "opening_errors": 1.02,
+      "per_game_vs_exp": 0.035,
+      "top_lines": [
+        "Ruy Lopez Opening Morphy Defense Columbus",
+        "Ruy Lopez Opening Morphy Defense Exchange Kings Bishop Variation",
+        "Ruy Lopez Opening Morphy Defense Anderssen Variation"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.Nf3 Nc6",
+          "games": 136,
+          "score": 56.6
+        }
+      ]
+    },
+    {
+      "games": 377,
+      "win": 191,
+      "draw": 21,
+      "loss": 165,
+      "score": 53.4,
+      "vs_expected": 5.5,
+      "accuracy": 89.3,
+      "acpl": 45.4,
+      "color": "white",
+      "family": "Sicilian Defense",
+      "opening_acpl": 22.6,
+      "opening_errors": 1.36,
+      "per_game_vs_exp": 0.015,
+      "top_lines": [
+        "Sicilian Defense Open Scheveningen Sozin Attack",
+        "Sicilian Defense Open Accelerated Dragon Modern",
+        "Sicilian Defense Open Dragon Rauzer Variation"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 c5 2.Nf3 e6",
+          "games": 59,
+          "score": 40.7
+        },
+        {
+          "line": "1.e4 c5 2.Nf3 g6",
+          "games": 17,
+          "score": 52.9
+        },
+        {
+          "line": "1.e4 c5 2.Nf3 d6",
+          "games": 105,
+          "score": 55.2
+        }
+      ]
+    },
+    {
+      "games": 171,
+      "win": 86,
+      "draw": 13,
+      "loss": 72,
+      "score": 54.1,
+      "vs_expected": 5.6,
+      "accuracy": 90.8,
+      "acpl": 38.7,
+      "color": "white",
+      "family": "French Defense",
+      "opening_acpl": 20.5,
+      "opening_errors": 0.59,
+      "per_game_vs_exp": 0.033,
+      "top_lines": [
+        "French Defense Exchange",
+        "French Defense Exchange Variation",
+        "French Defense Normal Variation"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e6 2.d4 c6",
+          "games": 7,
+          "score": 42.9
+        },
+        {
+          "line": "1.e4 e6 2.d4 d5",
+          "games": 118,
+          "score": 55.5
+        },
+        {
+          "line": "1.e4 e6 2.d4 d6",
+          "games": 7,
+          "score": 64.3
+        }
+      ]
+    },
+    {
+      "games": 68,
+      "win": 41,
+      "draw": 4,
+      "loss": 23,
+      "score": 63.2,
+      "vs_expected": 6.1,
+      "accuracy": 90.0,
+      "acpl": 45.0,
+      "color": "black",
+      "family": "London System",
+      "opening_acpl": 20.9,
+      "opening_errors": 0.63,
+      "per_game_vs_exp": 0.09,
+      "top_lines": [
+        "London",
+        "London System"
+      ],
+      "move_lines": [
+        {
+          "line": "1.d4 d5 2.Bf4 Nf6",
+          "games": 15,
+          "score": 60.0
+        },
+        {
+          "line": "1.d4 d5 2.Bf4 c5",
+          "games": 24,
+          "score": 64.6
+        },
+        {
+          "line": "1.d4 d5 2.Nf3 Nf6",
+          "games": 18,
+          "score": 69.4
+        }
+      ]
+    },
+    {
+      "games": 45,
+      "win": 31,
+      "draw": 1,
+      "loss": 13,
+      "score": 70.0,
+      "vs_expected": 6.7,
+      "accuracy": 89.5,
+      "acpl": 44.2,
+      "color": "white",
+      "family": "Kings Pawn Opening",
+      "opening_acpl": 38.3,
+      "opening_errors": 1.62,
+      "per_game_vs_exp": 0.149,
+      "top_lines": [
+        "Kings Pawn Opening Kings Knight Variation",
+        "Kings Pawn Opening",
+        "Kings Pawn Opening Leonardis Variation"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.Nf3 d5",
+          "games": 12,
+          "score": 50.0
+        }
+      ]
+    },
+    {
+      "games": 102,
+      "win": 54,
+      "draw": 8,
+      "loss": 40,
+      "score": 56.9,
+      "vs_expected": 6.8,
+      "accuracy": 89.5,
+      "acpl": 46.3,
+      "color": "black",
+      "family": "Scotch Game",
+      "opening_acpl": 25.6,
+      "opening_errors": 1.1,
+      "per_game_vs_exp": 0.067,
+      "top_lines": [
+        "Scotch Game Schmidt Variation",
+        "Scotch Game Goring Gambit Declined",
+        "Scotch Game Scotch Gambit Dubois Reti Advance"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.Nf3 Nc6",
+          "games": 83,
+          "score": 57.8
+        },
+        {
+          "line": "1.e4 e5 2.d4 exd4",
+          "games": 17,
+          "score": 58.8
+        }
+      ]
+    },
+    {
+      "games": 286,
+      "win": 153,
+      "draw": 12,
+      "loss": 121,
+      "score": 55.6,
+      "vs_expected": 7.6,
+      "accuracy": 89.7,
+      "acpl": 44.0,
+      "color": "black",
+      "family": "Italian Game",
+      "opening_acpl": 23.7,
+      "opening_errors": 0.96,
+      "per_game_vs_exp": 0.027,
+      "top_lines": [
+        "Giuoco Piano Game",
+        "Giuoco Piano",
+        "Giuoco Piano Game Giuoco Pianissimo Italian Four Knights Variation"
+      ],
+      "move_lines": [
+        {
+          "line": "1.e4 e5 2.Nf3 Nc6",
+          "games": 264,
+          "score": 54.9
+        },
+        {
+          "line": "1.e4 e5 2.Bc4 Bc5",
+          "games": 16,
+          "score": 56.2
+        },
+        {
+          "line": "1.e4 e5 2.Nc3 Nc6",
+          "games": 6,
+          "score": 83.3
+        }
+      ]
+    },
+    {
+      "games": 89,
+      "win": 56,
+      "draw": 5,
+      "loss": 28,
+      "score": 65.7,
+      "vs_expected": 10.5,
+      "accuracy": 90.8,
+      "acpl": 39.2,
+      "color": "black",
+      "family": "Semi Slav Defense",
+      "opening_acpl": 17.2,
+      "opening_errors": 0.6,
+      "per_game_vs_exp": 0.118,
+      "top_lines": [
+        "Semi Slav Defense Anti Meran Anti Moscow Gambit",
+        "Semi Slav Defense Main Line",
+        "Semi Slav Defense Anti Meran Gambit"
+      ],
+      "move_lines": [
+        {
+          "line": "1.d4 d5 2.Nf3 Nf6",
+          "games": 6,
+          "score": 50.0
+        },
+        {
+          "line": "1.d4 d5 2.c4 e6",
+          "games": 78,
+          "score": 67.3
+        }
+      ]
+    }
+  ],
+  "phases": {
+    "opening": {
+      "moves": 37379,
+      "acpl": 26.1,
+      "inaccuracy": 3.28,
+      "mistake": 0.66,
+      "blunder": 0.45,
+      "accuracy": 91.7
+    },
+    "middlegame": {
+      "moves": 37393,
+      "acpl": 57.2,
+      "inaccuracy": 7.66,
+      "mistake": 2.37,
+      "blunder": 1.96,
+      "accuracy": 86.3
+    },
+    "endgame": {
+      "moves": 46779,
+      "acpl": 51.3,
+      "inaccuracy": 4.02,
+      "mistake": 1.5,
+      "blunder": 2.3,
+      "accuracy": 90.6
+    },
+    "errors_by_time_class": {
+      "bullet": {
+        "opening": 1.88,
+        "middlegame": 6.25,
+        "endgame": 4.51
+      },
+      "blitz": {
+        "opening": 1.03,
+        "middlegame": 4.19,
+        "endgame": 3.85
+      },
+      "rapid": {
+        "opening": 0.9,
+        "middlegame": 3.07,
+        "endgame": 1.75
+      },
+      "daily": {
+        "opening": 0.62,
+        "middlegame": 1.6,
+        "endgame": 1.98
+      }
+    }
+  },
+  "time": {
+    "clock_buckets": {
+      "> 50%": {
+        "moves": 73692,
+        "blunder": 0.94,
+        "mistake_or_blunder": 2.17
+      },
+      "20-50%": {
+        "moves": 25979,
+        "blunder": 2.16,
+        "mistake_or_blunder": 4.24
+      },
+      "10-20%": {
+        "moves": 8674,
+        "blunder": 3.01,
+        "mistake_or_blunder": 4.87
+      },
+      "< 10%": {
+        "moves": 11642,
+        "blunder": 3.91,
+        "mistake_or_blunder": 5.72
+      }
+    },
+    "spent_by_phase": {
+      "bullet": {
+        "opening": {
+          "median_s": 0.7,
+          "mean_s": 0.9,
+          "share_of_base": 1.53
+        },
+        "middlegame": {
+          "median_s": 1.1,
+          "mean_s": 1.5,
+          "share_of_base": 2.56
+        },
+        "endgame": {
+          "median_s": 0.6,
+          "mean_s": 0.8,
+          "share_of_base": 1.39
+        }
+      },
+      "blitz": {
+        "opening": {
+          "median_s": 1.2,
+          "mean_s": 2.9,
+          "share_of_base": 1.6
+        },
+        "middlegame": {
+          "median_s": 3.6,
+          "mean_s": 6.4,
+          "share_of_base": 3.54
+        },
+        "endgame": {
+          "median_s": 1.3,
+          "mean_s": 2.9,
+          "share_of_base": 1.59
+        }
+      },
+      "rapid": {
+        "opening": {
+          "median_s": 1.9,
+          "mean_s": 6.3,
+          "share_of_base": 1.05
+        },
+        "middlegame": {
+          "median_s": 6.2,
+          "mean_s": 12.2,
+          "share_of_base": 2.03
+        },
+        "endgame": {
+          "median_s": 2.5,
+          "mean_s": 6.9,
+          "share_of_base": 1.14
+        }
+      }
+    },
+    "fast_error_share": 26.2,
+    "time_trouble_games": 25.3,
+    "time_trouble_score": 41.0,
+    "lost_on_time": 208,
+    "lost_on_time_while_better": 52,
+    "won_on_time": 401
+  },
+  "conversion": {
+    "winning_games": 1498,
+    "converted": 1289,
+    "drawn_from_winning": 59,
+    "lost_from_winning": 150,
+    "points_thrown": 179.5,
+    "losing_games": 1529,
+    "saved_draw": 88,
+    "comeback_win": 285
+  },
+  "motifs": {
+    "total": [
+      [
+        "stuk laten hangen",
+        773
+      ],
+      [
+        "positioneel/plan",
+        631
+      ],
+      [
+        "eindspeltechniek",
+        585
+      ],
+      [
+        "combinatie toegestaan",
+        528
+      ],
+      [
+        "gemiste materiaalwinst",
+        478
+      ],
+      [
+        "vork/dubbele aanval toegelaten",
+        316
+      ],
+      [
+        "gemiste vork/dubbele aanval",
+        302
+      ],
+      [
+        "mat toegestaan",
+        173
+      ],
+      [
+        "gemiste combinatie",
+        162
+      ],
+      [
+        "koningsaanval toegestaan",
+        93
+      ],
+      [
+        "gemiste mat",
+        78
+      ],
+      [
+        "gemiste penning",
+        53
+      ],
+      [
+        "onderste rij",
+        51
+      ],
+      [
+        "promotie toegelaten",
+        15
+      ],
+      [
+        "gemiste promotie",
+        3
+      ]
+    ],
+    "by_phase": {
+      "opening": [
+        [
+          "positioneel/plan",
+          136
+        ],
+        [
+          "stuk laten hangen",
+          96
+        ],
+        [
+          "gemiste materiaalwinst",
+          87
+        ],
+        [
+          "combinatie toegestaan",
+          63
+        ],
+        [
+          "vork/dubbele aanval toegelaten",
+          28
+        ]
+      ],
+      "middlegame": [
+        [
+          "positioneel/plan",
+          495
+        ],
+        [
+          "stuk laten hangen",
+          336
+        ],
+        [
+          "combinatie toegestaan",
+          275
+        ],
+        [
+          "gemiste materiaalwinst",
+          231
+        ],
+        [
+          "vork/dubbele aanval toegelaten",
+          131
+        ]
+      ],
+      "endgame": [
+        [
+          "eindspeltechniek",
+          585
+        ],
+        [
+          "stuk laten hangen",
+          341
+        ],
+        [
+          "combinatie toegestaan",
+          190
+        ],
+        [
+          "gemiste materiaalwinst",
+          160
+        ],
+        [
+          "gemiste vork/dubbele aanval",
+          158
+        ]
+      ]
+    }
+  },
+  "losses": {
+    "count": 1385,
+    "how": {
+      "opgave": 855,
+      "mat": 299,
+      "tijd": 208,
+      "anders": 20,
+      "verlaten": 3
+    },
+    "decisive_phase": {
+      "opening": 161,
+      "middlegame": 493,
+      "endgame": 453,
+      "geleidelijk (geen grote fout)": 278
+    }
+  },
+  "rating": {
+    "blitz": [
+      [
+        "2024-12",
+        1811
+      ],
+      [
+        "2025-01",
+        1829
+      ],
+      [
+        "2025-02",
+        1800
+      ],
+      [
+        "2025-03",
+        1893
+      ],
+      [
+        "2025-04",
+        1925
+      ],
+      [
+        "2025-05",
+        1998
+      ],
+      [
+        "2025-06",
+        1921
+      ],
+      [
+        "2025-07",
+        1805
+      ],
+      [
+        "2025-08",
+        2066
+      ],
+      [
+        "2025-09",
+        2014
+      ],
+      [
+        "2025-10",
+        2001
+      ],
+      [
+        "2025-11",
+        1925
+      ],
+      [
+        "2025-12",
+        1961
+      ],
+      [
+        "2026-01",
+        2067
+      ],
+      [
+        "2026-02",
+        1947
+      ],
+      [
+        "2026-03",
+        2044
+      ],
+      [
+        "2026-04",
+        2120
+      ],
+      [
+        "2026-05",
+        2120
+      ],
+      [
+        "2026-06",
+        2121
+      ],
+      [
+        "2026-07",
+        2118
+      ],
+      [
+        "2026-08",
+        2154
+      ],
+      [
+        "2026-09",
+        2103
+      ],
+      [
+        "2026-10",
+        2049
+      ],
+      [
+        "2026-11",
+        2076
+      ]
+    ],
+    "rapid": [
+      [
+        "2024-12",
+        1854
+      ],
+      [
+        "2025-01",
+        1867
+      ],
+      [
+        "2025-02",
+        1902
+      ],
+      [
+        "2025-05",
+        2006
+      ],
+      [
+        "2025-06",
+        2019
+      ],
+      [
+        "2025-07",
+        2018
+      ],
+      [
+        "2025-09",
+        2026
+      ],
+      [
+        "2025-11",
+        2026
+      ],
+      [
+        "2026-01",
+        2019
+      ],
+      [
+        "2026-03",
+        2027
+      ],
+      [
+        "2026-04",
+        2027
+      ],
+      [
+        "2026-05",
+        2027
+      ],
+      [
+        "2026-06",
+        2027
+      ],
+      [
+        "2026-07",
+        2027
+      ],
+      [
+        "2026-09",
+        2027
+      ],
+      [
+        "2026-10",
+        2019
+      ],
+      [
+        "2026-11",
+        2019
+      ]
+    ],
+    "bullet": [
+      [
+        "2024-12",
+        1805
+      ],
+      [
+        "2025-01",
+        1800
+      ],
+      [
+        "2025-05",
+        1947
+      ],
+      [
+        "2025-07",
+        2001
+      ],
+      [
+        "2026-08",
+        2001
+      ],
+      [
+        "2026-09",
+        2001
+      ]
+    ]
+  },
+  "lessons": [
+    {
+      "url": "https://www.chess.com/game/live/b5324342-b98e-11f0-ad6a-779f7f01000f",
+      "date": "2025-11-04",
+      "time_class": "blitz",
+      "color": "white",
+      "opponent": "Nati_G",
+      "opp_rating": 2003,
+      "result": "loss",
+      "opening": "Van t Kruijs Opening",
+      "move_no": 32,
+      "san": "Ra8",
+      "best": "Qxf7+",
+      "phase": "endgame",
+      "drop": 95,
+      "eval_before": 9970,
+      "eval_after": -9990,
+      "motifs": [
+        "gemiste mat",
+        "mat toegestaan",
+        "onderste rij",
+        "gemiste vork/dubbele aanval"
+      ],
+      "max_wp": 98,
+      "score": 2.4
+    },
+    {
+      "url": "https://www.chess.com/game/live/5685b505-f2de-11f0-95a4-473b3e01000f",
+      "date": "2026-01-16",
+      "time_class": "blitz",
+      "color": "black",
+      "opponent": "flipisreal49",
+      "opp_rating": 1987,
+      "result": "loss",
+      "opening": "Nimzowitsch Larsen Attack Modern Variation",
+      "move_no": 29,
+      "san": "Nxf4",
+      "best": "Qf5#",
+      "phase": "middlegame",
+      "drop": 88,
+      "eval_before": 9990,
+      "eval_after": -603,
+      "motifs": [
+        "gemiste mat",
+        "vork/dubbele aanval toegelaten"
+      ],
+      "max_wp": 98,
+      "score": 2.33
+    },
+    {
+      "url": "https://www.chess.com/game/live/35bed218-f7a4-11ef-9a4e-f7d4a301000f",
+      "date": "2025-03-02",
+      "time_class": "blitz",
+      "color": "black",
+      "opponent": "ssajedi",
+      "opp_rating": 1818,
+      "result": "loss",
+      "opening": "Queens Gambit Declined Charousek",
+      "move_no": 48,
+      "san": "Qf6",
+      "best": "Rd2",
+      "phase": "endgame",
+      "drop": 86,
+      "eval_before": 564,
+      "eval_after": -9990,
+      "motifs": [
+        "mat toegestaan",
+        "onderste rij"
+      ],
+      "max_wp": 98,
+      "score": 2.31
+    },
+    {
+      "url": "https://www.chess.com/game/live/68b25575-1894-11f1-83ae-d8c84601000f",
+      "date": "2026-03-05",
+      "time_class": "rapid",
+      "color": "white",
+      "opponent": "sissy_puffer27",
+      "opp_rating": 1156,
+      "result": "loss",
+      "opening": "Ruy Lopez Opening Morphy Defense Caro Graz Variation",
+      "move_no": 22,
+      "san": "Nd5",
+      "best": "Qa3",
+      "phase": "middlegame",
+      "drop": 66,
+      "eval_before": 417,
+      "eval_after": -453,
+      "motifs": [
+        "stuk laten hangen"
+      ],
+      "max_wp": 80,
+      "score": 2.29
+    },
+    {
+      "url": "https://www.chess.com/game/live/a7209a7a-711c-11f0-8c00-fdf47001000f",
+      "date": "2025-08-04",
+      "time_class": "blitz",
+      "color": "white",
+      "opponent": "hennessym",
+      "opp_rating": 1954,
+      "result": "loss",
+      "opening": "Petrovs Defense Classical Variation",
+      "move_no": 26,
+      "san": "Rd3",
+      "best": "Qh5",
+      "phase": "middlegame",
+      "drop": 90,
+      "eval_before": 695,
+      "eval_after": -9990,
+      "motifs": [
+        "mat toegestaan",
+        "onderste rij",
+        "stuk laten hangen"
+      ],
+      "max_wp": 94,
+      "score": 2.28
+    },
+    {
+      "url": "https://www.chess.com/game/live/998890cd-e3be-11ef-9baf-6cfe544c0428",
+      "date": "2025-02-05",
+      "time_class": "blitz",
+      "color": "white",
+      "opponent": "spiritualbeing6",
+      "opp_rating": 1581,
+      "result": "loss",
+      "opening": "Owens Defense",
+      "move_no": 41,
+      "san": "c6",
+      "best": "Ra4+",
+      "phase": "endgame",
+      "drop": 79,
+      "eval_before": 722,
+      "eval_after": -493,
+      "motifs": [
+        "gemiste combinatie"
+      ],
+      "max_wp": 98,
+      "score": 2.25
+    },
+    {
+      "url": "https://www.chess.com/game/live/b52ea06a-3417-11f1-b755-ca11e201000f",
+      "date": "2026-04-09",
+      "time_class": "rapid",
+      "color": "black",
+      "opponent": "sissy_puffer27",
+      "opp_rating": 1104,
+      "result": "loss",
+      "opening": "French Defense Exchange Svenonius Variation",
+      "move_no": 30,
+      "san": "Kb8",
+      "best": "a6",
+      "phase": "endgame",
+      "drop": 72,
+      "eval_before": 296,
+      "eval_after": -9990,
+      "motifs": [
+        "mat toegestaan",
+        "onderste rij"
+      ],
+      "max_wp": 75,
+      "score": 2.24
+    },
+    {
+      "url": "https://www.chess.com/game/live/54de3d6e-beba-11ef-82f6-6cfe544c0428",
+      "date": "2024-12-20",
+      "time_class": "blitz",
+      "color": "white",
+      "opponent": "OlehBiletskyi",
+      "opp_rating": 1764,
+      "result": "loss",
+      "opening": "Sicilian Defense Open Dragon Belezky Line",
+      "move_no": 31,
+      "san": "Kxa2",
+      "best": "c4",
+      "phase": "endgame",
+      "drop": 77,
+      "eval_before": 363,
+      "eval_after": -9980,
+      "motifs": [
+        "mat toegestaan",
+        "onderste rij"
+      ],
+      "max_wp": 98,
+      "score": 2.22
+    },
+    {
+      "url": "https://www.chess.com/game/live/acc1f9af-5dc1-11f0-9740-f690a301000f",
+      "date": "2025-07-10",
+      "time_class": "blitz",
+      "color": "black",
+      "opponent": "Abdallah23Abdallah",
+      "opp_rating": 1876,
+      "result": "loss",
+      "opening": "Semi Slav Defense Anti Meran Gambit",
+      "move_no": 42,
+      "san": "Qf6+",
+      "best": "Qg5",
+      "phase": "endgame",
+      "drop": 75,
+      "eval_before": 738,
+      "eval_after": -405,
+      "motifs": [
+        "stuk laten hangen"
+      ],
+      "max_wp": 98,
+      "score": 2.21
+    },
+    {
+      "url": "https://www.chess.com/game/live/346da7f4-3c7f-11f0-80bc-bcc8c601000f",
+      "date": "2025-05-29",
+      "time_class": "rapid",
+      "color": "black",
+      "opponent": "LordAbhro",
+      "opp_rating": 1985,
+      "result": "loss",
+      "opening": "Vienna Game Max Lange Vienna Gambit",
+      "move_no": 13,
+      "san": "Nxa1",
+      "best": "Nxe3",
+      "phase": "middlegame",
+      "drop": 59,
+      "eval_before": 387,
+      "eval_after": -342,
+      "motifs": [
+        "stuk laten hangen",
+        "gemiste materiaalwinst"
+      ],
+      "max_wp": 80,
+      "score": 2.2
+    },
+    {
+      "url": "https://www.chess.com/game/live/07e830dd-3e6d-11f0-b97f-a9dff601000f",
+      "date": "2025-05-31",
+      "time_class": "rapid",
+      "color": "white",
+      "opponent": "Shabazz9292",
+      "opp_rating": 2000,
+      "result": "loss",
+      "opening": "Sicilian Defense Pin Variation",
+      "move_no": 40,
+      "san": "Kd3",
+      "best": "Kb5",
+      "phase": "endgame",
+      "drop": 61,
+      "eval_before": 367,
+      "eval_after": -413,
+      "motifs": [
+        "eindspeltechniek"
+      ],
+      "max_wp": 79,
+      "score": 2.2
+    },
+    {
+      "url": "https://www.chess.com/game/live/b761ec38-e7f0-11ef-b220-6cfe544c0428",
+      "date": "2025-02-10",
+      "time_class": "rapid",
+      "color": "black",
+      "opponent": "DeADoaA",
+      "opp_rating": 1990,
+      "result": "loss",
+      "opening": "Vienna Game Max Lange Defense",
+      "move_no": 47,
+      "san": "Rg5",
+      "best": "Rg4+",
+      "phase": "endgame",
+      "drop": 43,
+      "eval_before": 1,
+      "eval_after": -698,
+      "motifs": [
+        "vork/dubbele aanval toegelaten"
+      ],
+      "max_wp": 88,
+      "score": 2.19
+    },
+    {
+      "url": "https://www.chess.com/game/live/a597e2df-e702-11ef-b220-6cfe544c0428",
+      "date": "2025-02-09",
+      "time_class": "blitz",
+      "color": "white",
+      "opponent": "thijnschaakt",
+      "opp_rating": 1760,
+      "result": "loss",
+      "opening": "Sicilian Defense Marshall Counterattack",
+      "move_no": 28,
+      "san": "Re6",
+      "best": "Nd5",
+      "phase": "endgame",
+      "drop": 73,
+      "eval_before": 939,
+      "eval_after": -315,
+      "motifs": [
+        "stuk laten hangen"
+      ],
+      "max_wp": 98,
+      "score": 2.18
+    },
+    {
+      "url": "https://www.chess.com/game/live/4255280c-6cb6-11f0-9740-f690a301000f",
+      "date": "2025-07-29",
+      "time_class": "blitz",
+      "color": "white",
+      "opponent": "dineshpkmdk",
+      "opp_rating": 1897,
+      "result": "loss",
+      "opening": "Scandinavian Defense Mieses Kotrc Variation",
+      "move_no": 46,
+      "san": "Kf5",
+      "best": "Qe7",
+      "phase": "endgame",
+      "drop": 82,
+      "eval_before": 662,
+      "eval_after": -596,
+      "motifs": [
+        "vork/dubbele aanval toegelaten",
+        "gemiste penning"
+      ],
+      "max_wp": 92,
+      "score": 2.15
+    },
+    {
+      "url": "https://www.chess.com/game/live/bfa0374b-e4bb-11ef-9baf-6cfe544c0428",
+      "date": "2025-02-06",
+      "time_class": "blitz",
+      "color": "black",
+      "opponent": "HungryHighlander",
+      "opp_rating": 1726,
+      "result": "loss",
+      "opening": "English Opening Kings English",
+      "move_no": 15,
+      "san": "Nxd4",
+      "best": "Qxd5",
+      "phase": "middlegame",
+      "drop": 70,
+      "eval_before": 413,
+      "eval_after": -529,
+      "motifs": [
+        "stuk laten hangen",
+        "gemiste materiaalwinst"
+      ],
+      "max_wp": 98,
+      "score": 2.15
+    }
+  ]
+}

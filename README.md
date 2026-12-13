@@ -31,6 +31,18 @@ Open [`reports/index.html`](reports/index.html) in a browser or read
 
 ![Dashboard screenshot](reports/screenshot.png)
 
+### Key findings from my own games (3,196 games, Dec 2024 – Nov 2026)
+
+- **Middlegame** is the weakest phase: 4.3 mistakes+blunders per 100 moves
+  (opening 1.1, endgame 3.8) and the decisive mistake in 36% of losses.
+- **Clock pressure**: with <10% of the clock left the blunder rate is 4× higher
+  than with >50% left (3.9 vs 0.9 per 100 moves); 208 games lost on time.
+- **Conversion**: 209 of 1,498 winning positions (≥85% win probability) were
+  not won, worth ~180 points.
+- **Openings** losing the most points vs. expectation: 1.d4 d5 2.Nf3 as Black,
+  1.c4 e5 2.Nc3 Nf6 as Black, and the Philidor (1.e4 e5 2.Nf3 d6) as White.
+- Most frequent pattern behind mistakes: **leaving a piece en prise** (773×).
+
 ## Quick start
 
 ```bash

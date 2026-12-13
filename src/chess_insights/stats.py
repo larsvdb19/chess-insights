@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from statistics import mean, median
 
+import chess
+
 from .moves import MoveEval, evaluate_game
 
 PHASES = ("opening", "middlegame", "endgame")
@@ -122,9 +124,32 @@ def _openings(rows, min_games: int = 12):
                  per_game_vs_exp=round(s["vs_expected"] / len(rs), 3))
         variations = Counter(r["game"]["opening"] for r in rs)
         s["top_lines"] = [v for v, _ in variations.most_common(3)]
+        s["move_lines"] = _move_lines(rs)
         out.append(s)
     out.sort(key=lambda s: s["vs_expected"])
     return out
+
+
+def san_line(moves: list[str], plies: int = 4) -> str:
+    """'1.d4 d5 2.Nf3 Nf6' for the first ``plies`` UCI moves."""
+    board = chess.Board()
+    out = []
+    for i, uci in enumerate(moves[:plies]):
+        move = chess.Move.from_uci(uci)
+        out.append((f"{i // 2 + 1}." if i % 2 == 0 else "") + board.san(move))
+        board.push(move)
+    return " ".join(out)
+
+
+def _move_lines(rs, min_games: int = 6, top: int = 3):
+    """Most common first-4-ply sequences in a group, worst-scoring first."""
+    groups = defaultdict(list)
+    for r in rs:
+        groups[san_line(r["game"]["moves"])].append(r["score"])
+    lines = [{"line": k, "games": len(v), "score": round(100 * sum(v) / len(v), 1)}
+             for k, v in groups.items() if len(v) >= min_games]
+    lines.sort(key=lambda x: -x["games"])
+    return sorted(lines[:5], key=lambda x: x["score"])[:top]
 
 
 def _phases(all_moves):

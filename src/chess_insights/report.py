@@ -30,7 +30,8 @@ border-top:1px solid var(--grid)}h3{font-size:16px;margin:20px 0 6px}
 .sub{color:var(--text-secondary);margin:0 0 20px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .tile{background:var(--surface-2);border-radius:10px;padding:12px 14px}
-.tile .v{font-size:26px;font-weight:650}.tile .l{color:var(--text-secondary);font-size:13px}
+.tile .v{font-size:26px;font-weight:650;white-space:nowrap}
+.tile .v.sm{font-size:19px;line-height:39px}.tile .l{color:var(--text-secondary);font-size:13px}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0;table-layout:fixed}
 table.auto{table-layout:auto}td.nw{white-space:nowrap}
 th:first-child,td:first-child{width:26%}table.auto th:first-child,table.auto td:first-child{width:auto}
@@ -148,7 +149,8 @@ def render_html(user: str, s: dict, meta: dict) -> str:
                  f"({o['first']} t/m {o['last']}) · Stockfish {esc(meta.get('engine', ''))}, "
                  f"{meta.get('nodes', 0):,} nodes per stelling · gegenereerd {date.today()}</p>")
     parts.append("<div class=tiles>" + "".join(
-        f"<div class=tile><div class=v>{v}</div><div class=l>{lab}</div></div>" for v, lab in [
+        f"<div class=tile><div class='v{' sm' if len(str(v)) > 8 else ''}'>{v}</div>"
+        f"<div class=l>{lab}</div></div>" for v, lab in [
             (o["games"], "partijen"), (f"{o['score']}%", "score"),
             (f"{o['win']}/{o['draw']}/{o['loss']}", "winst / remise / verlies"),
             (f"{o['vs_expected']:+}", "punten t.o.v. rating-verwachting"),
