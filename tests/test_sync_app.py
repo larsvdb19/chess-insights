@@ -1,5 +1,6 @@
 import json
 import threading
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
 from http.server import ThreadingHTTPServer
@@ -100,7 +101,7 @@ def test_http_api(store):
         assert get("/api/summary?tc=blitz")["n_games"] == 1
         assert get("/api/summary?tc=rapid")["n_games"] == 0
         assert len(get("/api/games")) == 1
-        req = urllib.request.Request(base + "/api/sync", method="POST")
+        req = urllib.request.Request(base + "/api/sync", method="POST", headers={"X-Schaaktool": "1"})
         assert json.loads(urllib.request.urlopen(req).read())["started"] is True
         syncer.thread.join(5)
         assert get("/api/sync")["running"] is False
@@ -133,3 +134,102 @@ def test_shortcut_desktop_entry(tmp_path):
     entry = shortcut.desktop_entry(tmp_path)
     assert f"Exec={tmp_path / 'start.sh'}" in entry and "icon.png" in entry
     assert shortcut.repo_root().joinpath("assets", "icon.ico").exists()
+
+
+# ----------------------------------------------------------------- Claude chat
+
+class _Block:
+    def __init__(self, **kw):
+        self.__dict__.update(kw)
+
+
+class _FakeClient:
+    """Stands in for anthropic.Anthropic: first asks for a tool, then answers."""
+
+    def __init__(self, calls):
+        self.calls = calls
+        self.beta = self
+        self.messages = self
+
+    def create(self, **kw):
+        self.calls.append(dict(kw, messages=list(kw["messages"])))
+        if len(self.calls) == 1:
+            return _Block(stop_reason="tool_use", content=[
+                _Block(type="tool_use", id="tu1", name="list_games",
+                       input={"filters": {"tc": "blitz"}, "result": "loss"})])
+        return _Block(stop_reason="end_turn", content=[_Block(type="text", text="Je verloor op zet 4.")])
+
+
+def test_assistant_tools(store):
+    from chess_insights.assistant import Tools
+    t = Tools(store)
+    games = json.loads(t.run("list_games", {"filters": {"tc": "blitz"}, "result": "loss"}))
+    assert games["total"] == 1
+    gid = games["games"][0]["id"]
+    game = json.loads(t.run("get_game", {"game_id": gid}))
+    assert [m["san"] for m in game["moves"]][:2] == ["e4", "e5"]
+    assert any(m.get("cls") == "blunder" and m["san"] == "Nf6" for m in game["moves"])
+    assert json.loads(t.run("get_overview", {}))["n_games"] == 1
+    assert json.loads(t.run("get_training_plan", {"filters": {"color": "black"}}))["focus"]
+    json.loads(t.run("get_instructive_games", {"limit": 3}))
+    json.loads(t.run("get_openings", {}))
+    with pytest.raises(ValueError):
+        t.run("get_game", {"game_id": "nope"})
+    with pytest.raises(ValueError):
+        t.run("delete_everything", {})
+
+
+def test_chat_tool_loop(store, monkeypatch):
+    from chess_insights.assistant import Chat
+    calls = []
+    chat = Chat(store, "testuser")
+    monkeypatch.setattr(chat, "_client", lambda: _FakeClient(calls))
+    job = chat.ask(None, "Waarom verlies ik in blitz?", {"tc": "blitz"})
+    for _ in range(50):
+        if chat.job(job["id"])["status"] != "running":
+            break
+        import time
+        time.sleep(0.05)
+    job = chat.job(job["id"])
+    assert job["status"] == "done" and job["reply"] == "Je verloor op zet 4."
+    assert job["steps"][0]["tool"] == "list_games"
+    second = calls[1]
+    assert second["model"] == "claude-opus-5-5" and "fallbacks" in second
+    result = second["messages"][-1]["content"][0]
+    assert result["type"] == "tool_result" and result["tool_use_id"] == "tu1" and not result["is_error"]
+    assert "blitz" in second["messages"][0]["content"]  # dashboard filters passed along
+    conv = chat.conversations[job["conversation_id"]]
+    assert [m["role"] for m in conv["messages"]] == ["user", "assistant", "user", "assistant"]
+
+
+def test_chat_key_and_origin(store):
+    from chess_insights import assistant
+    syncer = app.Syncer(store, "testuser", every_h=0, fetchers={}, analyse=False, platforms=())
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), app.make_handler(store, syncer, "testuser"))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    port = httpd.server_address[1]
+    base = f"http://127.0.0.1:{port}"
+
+    def post(path, body, headers):
+        req = urllib.request.Request(base + path, data=json.dumps(body).encode(), method="POST",
+                                     headers={"Content-Type": "application/json", **headers})
+        try:
+            return urllib.request.urlopen(req).status
+        except urllib.error.HTTPError as e:
+            return e.code
+    try:
+        ok = {"X-Schaaktool": "1"}
+        assert post("/api/claude/key", {"key": "x"}, {}) == 403  # no custom header
+        assert post("/api/claude/key", {"key": "sk-ant-x"},
+                    {**ok, "Origin": "https://evil.example"}) == 403
+        assert post("/api/claude/key", {"key": "not-a-key"}, ok) == 400
+        assert post("/api/claude/key", {"key": "sk-ant-test"},
+                    {**ok, "Origin": f"http://localhost:{port}"}) == 200
+        assert assistant.saved_key(store.data) == "sk-ant-test"
+        status = json.loads(urllib.request.urlopen(base + "/api/claude/status").read())
+        assert status["source"] == "key" and "sk-ant" not in json.dumps(status)
+        assert post("/api/claude/key", {"key": ""}, ok) == 200
+        assert assistant.saved_key(store.data) is None
+        assert post("/api/chat", {"question": ""}, ok) == 409
+    finally:
+        httpd.shutdown()
