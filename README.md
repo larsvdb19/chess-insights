@@ -27,7 +27,7 @@ The example report in [`reports/`](reports/) is generated from my own games
 Open [`reports/index.html`](reports/index.html) in a browser or read
 [`reports/REPORT.md`](reports/REPORT.md) directly on GitHub.
 
-> The generated report is written in Dutch; code, CLI and docs are in English.
+> The generated report and CLI messages are in Dutch; code and documentation are in English.
 
 ![Dashboard screenshot](reports/screenshot.png)
 
