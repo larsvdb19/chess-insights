@@ -233,3 +233,26 @@ def test_chat_key_and_origin(store):
         assert post("/api/chat", {"question": ""}, ok) == 409
     finally:
         httpd.shutdown()
+
+
+def test_mcp_install_merges_config(tmp_path):
+    from chess_insights import mcp_server
+    cfg = tmp_path / "Claude" / "claude_desktop_config.json"
+    cfg.parent.mkdir()
+    cfg.write_text(json.dumps({"mcpServers": {"other": {"command": "x"}}, "theme": "dark"}))
+    msg = mcp_server.install(tmp_path / "data", paths=[cfg])
+    data = json.loads(cfg.read_text())
+    assert data["theme"] == "dark" and "other" in data["mcpServers"]
+    entry = data["mcpServers"]["schaaktool"]
+    assert entry["args"][:3] == ["-m", "chess_insights", "mcp"] and entry["args"][-1].endswith("data")
+    assert cfg.with_suffix(".json.bak").exists() and "claude mcp add schaaktool" in msg
+
+
+def test_mcp_server_tools(store):
+    import asyncio
+
+    from chess_insights import mcp_server
+    server = mcp_server.build_server(store.data)
+    tools = asyncio.run(server.list_tools())
+    assert {t.name for t in tools} == {"get_overview", "list_games", "get_game", "get_openings",
+                                       "get_instructive_games", "get_training_plan"}
