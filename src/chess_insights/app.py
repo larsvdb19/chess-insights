@@ -314,6 +314,10 @@ def _index_html() -> bytes:
     return resources.files("chess_insights").joinpath("web/index.html").read_bytes()
 
 
+def _icon_png() -> bytes:
+    return resources.files("chess_insights").joinpath("web/icon.png").read_bytes()
+
+
 def make_handler(store: Store, syncer: Syncer, user: str):
     _STORES[id(store)] = store
 
@@ -343,8 +347,8 @@ def make_handler(store: Store, syncer: Syncer, user: str):
             f = tuple(sorted((k, q[k]) for k in FILTER_KEYS if q.get(k)))
             if url.path in ("/", "/index.html"):
                 return self._send(_index_html(), "text/html")
-            if url.path == "/favicon.ico":
-                return self._send(b"", "image/x-icon", 204)
+            if url.path in ("/favicon.ico", "/icon.png"):
+                return self._send(_icon_png(), "image/png")
             store.reload()
             if url.path == "/api/meta":
                 fams = Counter(r["game"]["family"] for r in store.rows)

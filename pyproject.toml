@@ -32,4 +32,4 @@ target-version = "py310"
 select = ["E", "F", "W", "I", "B", "UP"]
 
 [tool.setuptools.package-data]
-chess_insights = ["web/*.html"]
+chess_insights = ["web/*.html", "web/*.png"]
