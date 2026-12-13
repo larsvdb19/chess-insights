@@ -126,3 +126,10 @@ def test_cli_remembers_user(tmp_path):
     assert _user(args) == "larsvdb16"
     args = build_parser().parse_args(["sync", "--data", str(tmp_path)])
     assert _user(args) == "larsvdb16"
+
+
+def test_shortcut_desktop_entry(tmp_path):
+    from chess_insights import shortcut
+    entry = shortcut.desktop_entry(tmp_path)
+    assert f"Exec={tmp_path / 'start.sh'}" in entry and "icon.png" in entry
+    assert shortcut.repo_root().joinpath("assets", "icon.ico").exists()

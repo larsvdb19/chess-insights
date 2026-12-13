@@ -133,6 +133,11 @@ def cmd_schedule(args) -> None:
         print(schedule.status())
 
 
+def cmd_shortcut(args) -> None:
+    from .shortcut import create
+    print(create())
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="chess-insights",
                                 description="Analyseer je eigen schaakpartijen met Stockfish.")
@@ -190,6 +195,8 @@ def build_parser() -> argparse.ArgumentParser:
     opt_user(sp)
     sp.add_argument("--every", type=int, default=6, help="interval in uren (1-23, default 6)")
     sp.set_defaults(func=cmd_schedule)
+    sp = sub.add_parser("shortcut", help="snelkoppeling met icoon op het bureaublad maken")
+    sp.set_defaults(func=cmd_shortcut)
     return p
 
 
