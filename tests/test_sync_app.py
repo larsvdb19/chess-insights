@@ -256,3 +256,16 @@ def test_mcp_server_tools(store):
     tools = asyncio.run(server.list_tools())
     assert {t.name for t in tools} == {"get_overview", "list_games", "get_game", "get_openings",
                                        "get_instructive_games", "get_training_plan"}
+
+
+def test_mcp_install_writes_primary_and_store_paths(tmp_path):
+    from chess_insights import mcp_server
+    primary = tmp_path / "Roaming" / "Claude" / "claude_desktop_config.json"  # dir missing
+    store = (tmp_path / "Packages" / "Claude_x" / "LocalCache" / "Roaming" / "Claude"
+             / "claude_desktop_config.json")
+    store.parent.mkdir(parents=True)
+    absent = tmp_path / "Packages" / "Claude_y" / "Claude" / "claude_desktop_config.json"
+    mcp_server.install(tmp_path / "data", paths=[primary, store, absent])
+    for p in (primary, store):
+        assert "schaaktool" in json.loads(p.read_text())["mcpServers"]
+    assert not absent.exists()

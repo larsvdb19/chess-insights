@@ -135,7 +135,9 @@ def desktop_config_paths() -> list[Path]:
 def install(data: Path, paths: list[Path] | None = None) -> str:
     """Add (or update) the server in every Claude Desktop config found."""
     paths = paths or desktop_config_paths()
-    existing = [p for p in paths if p.parent.is_dir()] or paths[:1]
+    # Always write the primary location; also every other config dir that exists
+    # (the Windows Store build may read either one).
+    existing = paths[:1] + [p for p in paths[1:] if p.parent.is_dir()]
     done = []
     for p in existing:
         cfg = {}
@@ -152,5 +154,6 @@ def install(data: Path, paths: list[Path] | None = None) -> str:
     entry = server_entry(data)
     cc = " ".join([f'"{entry["command"]}"'] + [f'"{a}"' if " " in a else a for a in entry["args"]])
     return ("Toegevoegd aan Claude Desktop: " + ", ".join(done) +
-            "\nSluit Claude Desktop volledig af (ook in het systeemvak) en start opnieuw."
+            "\nLet op: Claude Desktop overschrijft dit bestand als het open staat. Sluit het dus eerst"
+            " volledig af (Taakbeheer), voer dit commando opnieuw uit en start Claude daarna."
             f"\nVoor Claude Code: claude mcp add {NAME} -- {cc}")
