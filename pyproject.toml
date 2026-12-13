@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Analyse your own Chess.com/Lichess games with Stockfish: errors per phase, time usage, opening results, tactical patterns and a personal training plan."
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
+license = "MIT"
 authors = [{name = "Lars Van den Bossche"}]
 dependencies = ["chess>=1.10", "requests>=2.31"]
 
@@ -30,3 +30,6 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.setuptools.package-data]
+chess_insights = ["web/*.html"]

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schaakvoortgang</title>
+<style>
+:root{color-scheme:light;--surface-1:#fff;--surface-2:#f6f6f4;--surface-3:#ececea;--text-primary:#191919;
+--text-secondary:#666;--grid:#e4e4e4;--s1:#257de0;--s2:#f47230;--s3:#00b894;--pos:#257de0;--neg:#ec4647;
+--good:#0a8a5f;--bad:#d13435}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--surface-1:#191919;--surface-2:#222;
+--surface-3:#2c2c2c;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#333;--s1:#338ced;--s2:#e76624;
+--s3:#00a888;--pos:#338ced;--neg:#eb6263;--good:#2fbf8a;--bad:#eb6263}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface-1);
+color:var(--text-primary)}
+header{max-width:1180px;margin:0 auto;padding:24px 20px 8px;display:flex;gap:16px;align-items:flex-end;
+justify-content:space-between;flex-wrap:wrap}
+h1{font-size:26px;margin:0}h2{font-size:20px;margin:0 0 12px}h3{font-size:15px;margin:18px 0 6px}
+.sub,.note{color:var(--text-secondary);font-size:13px}.sub{margin:2px 0 0}
+main{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+section{padding-top:28px;margin-top:28px;border-top:1px solid var(--grid)}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--surface-1);border-bottom:1px solid var(--grid)}
+nav.bar .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 14px;
+align-items:center}
+label.f{display:flex;flex-direction:column;font-size:11px;color:var(--text-secondary);gap:2px}
+select,button{font:inherit;font-size:14px;color:var(--text-primary);background:var(--surface-2);
+border:1px solid var(--grid);border-radius:8px;padding:5px 8px}
+button{cursor:pointer}button:hover{background:var(--surface-3)}
+button.primary{background:var(--s1);color:#fff;border-color:var(--s1)}
+button.primary:disabled{opacity:.6;cursor:wait}
+.seg{display:inline-flex;border:1px solid var(--grid);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:var(--surface-1);padding:5px 10px}
+.seg button.on{background:var(--surface-3);font-weight:600}
+.links{display:flex;gap:12px;font-size:13px;margin-left:auto}
+.links a{color:var(--text-secondary);text-decoration:none}.links a:hover{color:var(--text-primary)}
+.syncbox{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--text-secondary)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.tile{background:var(--surface-2);border-radius:10px;padding:12px 14px}
+.tile .v{font-size:24px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile .v.sm{font-size:19px;line-height:36px}
+.tile .l{color:var(--text-secondary);font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:28px}
+.chart{position:relative}
+svg{display:block;overflow:visible}svg text{fill:var(--text-primary);font-size:12px}
+svg .muted{fill:var(--text-secondary)}svg .gridline{stroke:var(--grid)}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--grid);
+border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.12);white-space:nowrap;
+display:none;z-index:3}
+.tip b{font-weight:600}.tip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--text-secondary);margin:4px 0 8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.legend i.line{height:2px;width:14px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--text-secondary);font-weight:600;font-size:13px;white-space:nowrap}
+th.sort{cursor:pointer}th.sort:hover{color:var(--text-primary)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--surface-2)}
+.win{color:var(--good)}.loss{color:var(--bad)}.draw{color:var(--text-secondary)}
+.pill{display:inline-block;font-size:12px;padding:1px 7px;border-radius:999px;background:var(--surface-3);
+margin:2px 4px 2px 0;color:var(--text-secondary)}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.lesson{background:var(--surface-2);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;
+gap:4px}
+.lesson.done{opacity:.55}
+.lesson .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--text-secondary)}
+.lesson .mv{font-size:16px;font-weight:600}
+.lesson .act{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px}
+a{color:var(--s1)}
+ol.focus li,ul.plain li{margin:6px 0}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.week div{background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:13px}
+.week b{display:block;font-size:14px;margin-bottom:2px}
+.week div.today{outline:2px solid var(--s1)}
+.empty{padding:40px;text-align:center;color:var(--text-secondary)}
+.loading{opacity:.5;transition:opacity .2s}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="title">Schaakvoortgang</h1>
+    <p class="sub" id="subtitle">Laden...</p>
+  </div>
+  <div class="syncbox">
+    <span id="syncstatus"></span>
+    <button class="primary" id="syncbtn" title="Nieuwe partijen ophalen en analyseren">Nu synchroniseren</button>
+  </div>
+</header>
+
+<nav class="bar"><div class="in">
+  <label class="f">Periode<select id="f-period">
+    <option value="">Alles</option><option value="1y">Laatste jaar</option><option value="6m">Laatste 6 maanden</option>
+    <option value="90d">Laatste 90 dagen</option><option value="30d">Laatste 30 dagen</option></select></label>
+  <label class="f">Tijdsformaat<select id="f-tc"><option value="">Alle</option></select></label>
+  <label class="f">Kleur<select id="f-color"><option value="">Beide</option>
+    <option value="white">Wit</option><option value="black">Zwart</option></select></label>
+  <label class="f">Opening<select id="f-family"><option value="">Alle openingen</option></select></label>
+  <label class="f">Fase (fouten)<select id="f-phase"><option value="">Alle fasen</option>
+    <option value="opening">Opening</option><option value="middlegame">Middenspel</option>
+    <option value="endgame">Eindspel</option></select></label>
+  <label class="f">&nbsp;<button id="reset">Reset</button></label>
+  <div class="links"><a href="#progress">Voortgang</a><a href="#weak">Zwakke punten</a>
+    <a href="#openings">Openingen</a><a href="#lessons">Leerzame partijen</a><a href="#plan">Trainingsplan</a>
+    <a href="#games">Partijen</a></div>
+</div></nav>
+
+<main id="main">
+  <div class="tiles" id="tiles"></div>
+
+  <section id="progress">
+    <h2>Voortgang in de tijd</h2>
+    <div class="seg" id="metric">
+      <button data-m="rating" class="on">Rating</button><button data-m="accuracy">Nauwkeurigheid</button>
+      <button data-m="errors">Fouten/100 zetten</button><button data-m="blunders">Blunders/100 zetten</button>
+      <button data-m="score">Score %</button></div>
+    <div class="legend" id="prog-legend"></div>
+    <div class="chart" id="prog-chart"></div>
+    <p class="note" id="prog-note"></p>
+  </section>
+
+  <section id="weak">
+    <h2>Zwakke punten</h2>
+    <div class="grid2">
+      <div><h3>Fouten + blunders per 100 zetten, per fase</h3><div class="chart" id="phase-chart"></div></div>
+      <div><h3>Blunders per 100 zetten, naar resterende klok</h3><div class="chart" id="clock-chart"></div>
+        <p class="note" id="time-note"></p></div>
+      <div><h3>Terugkerende patronen achter je fouten</h3><div class="chart" id="motif-chart"></div></div>
+      <div><h3>Gewonnen stellingen afmaken</h3><div class="tiles" id="conv-tiles" style="margin-top:4px"></div>
+        <h3>Hoe verlies je?</h3><div class="chart" id="loss-chart"></div></div>
+    </div>
+  </section>
+
+  <section id="openings">
+    <h2>Openingen</h2>
+    <p class="note">± verwachting = behaalde punten min wat je rating voorspelt. Klik op een rij om op die opening te filteren.</p>
+    <div class="scroll"><table id="open-table"></table></div>
+  </section>
+
+  <section id="lessons">
+    <h2>Leerzaamste partijen</h2>
+    <p class="note">Gerangschikt op de grootte van de beslissende fout, hoeveel voordeel weggegeven werd en het tempo.
+      Analyseer eerst zelf zonder engine en vink daarna af. <label><input type="checkbox" id="hide-done"> verberg afgevinkte</label></p>
+    <div class="lessons" id="lesson-list"></div>
+  </section>
+
+  <section id="plan">
+    <h2>Trainingsplan</h2>
+    <p class="note">Wordt herberekend voor de gekozen filters.</p>
+    <h3>Focuspunten</h3><ol class="focus" id="plan-focus"></ol>
+    <div class="grid2">
+      <div><h3>Openingen bijstellen</h3><ul class="plain" id="plan-open"></ul></div>
+      <div><h3>Tactische thema's</h3><ol id="plan-themes"></ol></div>
+    </div>
+    <h3>Weekschema</h3><div class="week" id="plan-week"></div>
+  </section>
+
+  <section id="games">
+    <h2>Partijen</h2>
+    <div class="scroll"><table id="game-table"></table></div>
+    <p class="note" id="games-note"></p>
+  </section>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`(.+?)`/g, "<code>$1</code>");
+const fmt = (v, d = 1) => v == null ? "–" : Number(v).toLocaleString("nl-BE", {maximumFractionDigits: d, minimumFractionDigits: d});
+const sgn = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.abs(v), d);
+const TC = {bullet: "Bullet", blitz: "Blitz", rapid: "Rapid", classical: "Klassiek", daily: "Daily"};
+const COL = {white: "wit", black: "zwart"};
+const PH = {opening: "opening", middlegame: "middenspel", endgame: "eindspel"};
+const IN_PH = {opening: "in de opening", middlegame: "in het middenspel", endgame: "in het eindspel"};
+const RES = {win: "winst", draw: "remise", loss: "verlies"};
+// Colour follows the entity: each time control keeps its hue whatever the filter.
+const TC_COLOR = {blitz: "var(--s1)", rapid: "var(--s2)", bullet: "var(--s3)"};
+
+const state = {f: {}, metric: "rating", data: null, games: [], sort: {key: "date", dir: -1}, show: 50};
+
+// ------------------------------------------------------------------ charts
+const tip = $("#tip");
+function showTip(chartEl, html, x, y) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const r = chartEl.getBoundingClientRect();
+  let left = r.left + window.scrollX + x + 14, top = r.top + window.scrollY + y - 10;
+  const w = tip.offsetWidth;
+  if (left + w > window.scrollX + document.documentElement.clientWidth - 8) left -= w + 28;
+  tip.style.left = left + "px"; tip.style.top = top + "px";
+}
+const hideTip = () => { tip.style.display = "none"; };
+
+function hbars(el, items, {unit = "", diverging = false, width = 520} = {}) {
+  if (!items.length) { el.innerHTML = '<p class="note">Geen data voor deze selectie.</p>'; return; }
+  const labelW = 170, rowH = 28, pad = 56;
+  const vals = items.map((d) => d.value);
+  const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  const lp = lo < 0 ? pad : 0, rp = hi > 0 ? pad : 8, pw = width - labelW - lp - rp, span = (hi - lo) || 1;
+  const X = (v) => labelW + lp + pw * (v - lo) / span, x0 = X(0), h = rowH * items.length + 6;
+  let s = `<svg viewBox="0 0 ${width} ${h}" width="100%" role="img"><line class="gridline" x1="${x0}" x2="${x0}" y1="0" y2="${h}"/>`;
+  items.forEach((d, i) => {
+    const y = i * rowH + 3, x1 = X(d.value), left = Math.min(x0, x1), w = Math.max(2, Math.abs(x1 - x0));
+    const color = d.color || (diverging ? (d.value >= 0 ? "var(--pos)" : "var(--neg)") : "var(--s1)");
+    const lab = (diverging ? sgn(d.value, d.dec ?? 1) : fmt(d.value, d.dec ?? 1)) + unit;
+    s += `<text x="${labelW - 8}" y="${y + 17}" text-anchor="end">${esc(d.label)}</text>`;
+    s += `<rect x="${left}" y="${y + 6}" width="${w}" height="${rowH - 12}" rx="4" fill="${color}"/>`;
+    s += `<rect x="0" y="${y}" width="${width}" height="${rowH}" fill="transparent" data-i="${i}"/>`;
+    s += d.value >= 0 ? `<text class="muted" x="${x1 + 6}" y="${y + 17}">${lab}</text>`
+                      : `<text class="muted" x="${x1 - 6}" y="${y + 17}" text-anchor="end">${lab}</text>`;
+  });
+  el.innerHTML = s + "</svg>";
+  el.querySelectorAll("rect[data-i]").forEach((r) => {
+    const d = items[+r.dataset.i];
+    r.addEventListener("mousemove", (e) => {
+      const b = el.getBoundingClientRect();
+      showTip(el, `<b>${esc(d.label)}</b><br>${esc(d.tip || "")}`, e.clientX - b.left, e.clientY - b.top);
+    });
+    r.addEventListener("mouseleave", hideTip);
+  });
+}
+
+function lineChart(el, series, {yFmt = (v) => fmt(v, 0), height = 300, extra = () => ""} = {}) {
+  const xs = [...new Set(series.flatMap((s) => s.points.map((p) => p[0])))].sort();
+  const vals = series.flatMap((s) => s.points.map((p) => p[1])).filter((v) => v != null);
+  if (xs.length < 2 || !vals.length) { el.innerHTML = '<p class="note">Te weinig data voor een grafiek in deze selectie.</p>'; return; }
+  const width = Math.max(600, el.clientWidth || 960);
+  let lo = Math.min(...vals), hi = Math.max(...vals); const padY = (hi - lo) * 0.08 || 1; lo -= padY; hi += padY;
+  const ml = 48, mr = 92, mt = 10, mb = 26, pw = width - ml - mr, ph = height - mt - mb;
+  const X = (x) => ml + pw * xs.indexOf(x) / (xs.length - 1), Y = (v) => mt + ph * (1 - (v - lo) / (hi - lo));
+  let s = `<svg viewBox="0 0 ${width} ${height}" width="100%" role="img">`;
+  // ~5 nice gridlines
+  const raw = (hi - lo) / 5, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((m) => m >= raw);
+  for (let g = Math.ceil(lo / step) * step; g <= hi; g += step)
+    s += `<line class="gridline" x1="${ml}" x2="${ml + pw}" y1="${Y(g)}" y2="${Y(g)}"/><text class="muted" x="${ml - 6}" y="${Y(g) + 4}" text-anchor="end">${yFmt(g)}</text>`;
+  const every = Math.max(1, Math.ceil(xs.length / 9));
+  xs.forEach((x, i) => { if (i % every === 0) s += `<text class="muted" x="${X(x)}" y="${height - 6}" text-anchor="middle">${esc(x)}</text>`; });
+  const ends = [];
+  series.forEach((ser) => {
+    const pts = ser.points.filter((p) => p[1] != null);
+    if (!pts.length) return;
+    const d = pts.map((p, j) => `${j ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ");
+    s += `<path d="${d}" fill="none" stroke="${ser.color}" stroke-width="${ser.width || 2}" stroke-opacity="${ser.opacity || 1}" stroke-linejoin="round"/>`;
+    if (ser.label !== false) { const p = pts[pts.length - 1]; ends.push({y: Y(p[1]), text: `${ser.endLabel ?? ser.name} ${yFmt(p[1])}`, x: X(p[0])}); }
+  });
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+  ends.forEach((e) => { s += `<text x="${e.x + 8}" y="${e.y + 4}">${esc(e.text)}</text>`; });
+  s += `<line id="xh" class="gridline" y1="${mt}" y2="${mt + ph}" style="display:none;stroke:var(--text-secondary)"/><g id="dots"></g>`;
+  s += `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="transparent" id="hit"/></svg>`;
+  el.innerHTML = s;
+  const svg = el.querySelector("svg"), xh = svg.querySelector("#xh"), dots = svg.querySelector("#dots");
+  svg.querySelector("#hit").addEventListener("mousemove", (e) => {
+    const b = svg.getBoundingClientRect(), sx = (e.clientX - b.left) * width / b.width;
+    const i = Math.max(0, Math.min(xs.length - 1, Math.round((sx - ml) / pw * (xs.length - 1)))), x = xs[i];
+    xh.setAttribute("x1", X(x)); xh.setAttribute("x2", X(x)); xh.style.display = "";
+    let html = `<b>${esc(x)}</b>`, dd = "";
+    series.forEach((ser) => {
+      const p = ser.points.find((q) => q[0] === x);
+      if (!p || p[1] == null) return;
+      dd += `<circle cx="${X(x)}" cy="${Y(p[1])}" r="4" fill="${ser.color}" stroke="var(--surface-1)" stroke-width="2"/>`;
+      html += `<br><i style="background:${ser.color}"></i>${esc(ser.name)}: <b>${yFmt(p[1])}</b>`;
+    });
+    html += extra(x);
+    dots.innerHTML = dd;
+    showTip(el, html, X(x) * b.width / width, e.clientY - b.top);
+  });
+  svg.querySelector("#hit").addEventListener("mouseleave", () => { hideTip(); xh.style.display = "none"; dots.innerHTML = ""; });
+}
+
+// ------------------------------------------------------------------ api
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  if (!r.ok) throw new Error(`${path}: ${r.status}`);
+  return r.json();
+}
+const qs = () => new URLSearchParams(Object.entries(state.f).filter(([, v]) => v)).toString();
+
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  for (const k of ["period", "tc", "color", "family", "phase"]) state.f[k] = p.get(k) || "";
+  if (p.get("metric")) state.metric = p.get("metric");
+}
+function writeHash() {
+  const p = new URLSearchParams(Object.entries({...state.f, metric: state.metric === "rating" ? "" : state.metric}).filter(([, v]) => v));
+  history.replaceState(null, "", "#" + p.toString());
+}
+
+async function loadMeta() {
+  const m = await api("/api/meta");
+  $("#title").textContent = `Schaakvoortgang · ${m.user}`;
+  document.title = `Schaakvoortgang · ${m.user}`;
+  $("#subtitle").textContent = m.n_games ? `${m.n_games.toLocaleString("nl-BE")} geanalyseerde partijen (${m.first} t/m ${m.last})`
+                                         : "Nog geen geanalyseerde partijen: klik op 'Nu synchroniseren'.";
+  const tc = $("#f-tc"), fam = $("#f-family");
+  tc.length = 1; fam.length = 1;
+  m.time_classes.forEach((t) => tc.add(new Option(TC[t] || t, t)));
+  m.families.forEach((f) => fam.add(new Option(`${f.name} (${f.games})`, f.name)));
+  for (const k of ["period", "tc", "color", "family", "phase"]) $(`#f-${k}`).value = state.f[k] || "";
+  renderSync(m.sync);
+  return m;
+}
+
+async function refresh() {
+  writeHash();
+  $("#main").classList.add("loading");
+  try {
+    const [s, g] = await Promise.all([api("/api/summary?" + qs()), api("/api/games?limit=300&" + qs())]);
+    state.data = s; state.games = g; state.show = 50;
+    render();
+  } catch (e) {
+    $("#tiles").innerHTML = `<p class="empty">Kon data niet laden: ${esc(e.message)}</p>`;
+  }
+  $("#main").classList.remove("loading");
+}
+
+// ------------------------------------------------------------------ render
+function render() {
+  const s = state.data;
+  if (!s || !s.n_games) {
+    $("#tiles").innerHTML = '<div class="empty" style="grid-column:1/-1">Geen partijen in deze selectie.</div>';
+    for (const id of ["#prog-chart", "#phase-chart", "#clock-chart", "#motif-chart", "#loss-chart", "#conv-tiles",
+                      "#open-table", "#lesson-list", "#plan-focus", "#plan-open", "#plan-themes", "#plan-week", "#game-table"])
+      $(id).innerHTML = "";
+    return;
+  }
+  renderTiles(s); renderProgress(); renderWeak(s); renderOpenings(s); renderLessons(s); renderPlan(s); renderGames();
+}
+
+function renderTiles(s) {
+  const o = s.overview, ph = state.f.phase ? ` (${PH[state.f.phase]})` : "";
+  const tiles = [
+    [o.games.toLocaleString("nl-BE"), "partijen"],
+    [fmt(o.score) + "%", "score"],
+    [`${o.win}/${o.draw}/${o.loss}`, "winst / remise / verlies"],
+    [sgn(o.vs_expected), "punten t.o.v. rating-verwachting"],
+    [fmt(s.selected.accuracy), "nauwkeurigheid" + ph],
+    [fmt(s.selected.errors, 2), "fouten+blunders per 100 zetten" + ph],
+    [fmt(s.time.time_trouble_games) + "%", "partijen in tijdnood (<10% klok)"],
+  ];
+  $("#tiles").innerHTML = tiles.map(([v, l]) => `<div class="tile"><div class="v${String(v).length > 8 ? " sm" : ""}">${v}</div><div class="l">${l}</div></div>`).join("");
+}
+
+function rolling(points, n) {
+  return points.map((p, i) => {
+    const win = points.slice(Math.max(0, i - n + 1), i + 1).filter((q) => q[1] != null);
+    return [p[0], win.length ? win.reduce((a, q) => a + q[1], 0) / win.length : null];
+  });
+}
+
+function renderProgress() {
+  const pr = state.data.progress, m = state.metric, unit = pr.unit === "week" ? "week" : "maand";
+  document.querySelectorAll("#metric button").forEach((b) => b.classList.toggle("on", b.dataset.m === m));
+  const byPeriod = Object.fromEntries(pr.points.map((p) => [p.period, p]));
+  const extra = (x) => byPeriod[x] ? `<br><span class="muted">${byPeriod[x].games} partijen</span>` : "";
+  const phase = state.f.phase ? ` ${IN_PH[state.f.phase]}` : "";
+  let series, yFmt, note;
+  if (m === "rating") {
+    series = Object.entries(pr.rating).filter(([, v]) => v.length >= 2)
+      .map(([tc, pts]) => ({name: TC[tc] || tc, color: TC_COLOR[tc] || "var(--text-secondary)", points: pts}));
+    yFmt = (v) => fmt(v, 0);
+    note = `Laatste Chess.com-rating per ${unit} en tijdsformaat.`;
+    $("#prog-legend").innerHTML = series.map((s) => `<span><i class="line" style="background:${s.color}"></i>${esc(s.name)}</span>`).join("");
+  } else {
+    const key = m, pts = pr.points.map((p) => [p.period, p[key]]);
+    const n = pr.unit === "week" ? 4 : 3;
+    const label = {accuracy: "Nauwkeurigheid", errors: "Fouten/100", blunders: "Blunders/100", score: "Score %"}[m];
+    series = [
+      {name: `per ${unit}`, color: "var(--s1)", points: pts, width: 1.5, opacity: 0.35, label: false},
+      {name: `${label} (gem. ${n} ${unit === "week" ? "weken" : "mnd"})`, color: "var(--s1)", points: rolling(pts, n), endLabel: "gem."},
+    ];
+    yFmt = (v) => fmt(v, m === "errors" || m === "blunders" ? 2 : 1);
+    note = {accuracy: `Gemiddelde nauwkeurigheid per zet${phase} (Lichess-formule); hoger is beter.`,
+            errors: `Fouten + blunders per 100 eigen zetten${phase}; lager is beter.`,
+            blunders: `Blunders per 100 eigen zetten${phase}; lager is beter.`,
+            score: "Percentage behaalde punten."}[m];
+    $("#prog-legend").innerHTML = `<span><i class="line" style="background:var(--s1);opacity:.35"></i>per ${unit}</span>` +
+      `<span><i class="line" style="background:var(--s1)"></i>voortschrijdend gemiddelde (${n})</span>`;
+  }
+  lineChart($("#prog-chart"), series, {yFmt, extra});
+  $("#prog-note").textContent = note;
+}
+
+function renderWeak(s) {
+  const ph = s.phases;
+  hbars($("#phase-chart"), ["opening", "middlegame", "endgame"].map((p) => ({
+    label: PH[p][0].toUpperCase() + PH[p].slice(1), value: ph[p].mistake + ph[p].blunder, dec: 2,
+    tip: `${ph[p].moves.toLocaleString("nl-BE")} zetten · ${fmt(ph[p].inaccuracy, 2)} onnauwk. · ${fmt(ph[p].mistake, 2)} fouten · ${fmt(ph[p].blunder, 2)} blunders per 100 · ACPL ${fmt(ph[p].acpl)}`,
+    color: state.f.phase && state.f.phase !== p ? "var(--surface-3)" : "var(--s1)"})));
+  const cb = s.time.clock_buckets;
+  hbars($("#clock-chart"), Object.entries(cb).map(([k, v]) => ({label: k + " klok", value: v.blunder, dec: 2,
+    tip: `${v.moves.toLocaleString("nl-BE")} zetten · ${fmt(v.mistake_or_blunder, 2)} fouten+blunders per 100`})));
+  const t = s.time;
+  $("#time-note").textContent = `${t.lost_on_time}× verloren op tijd (${t.lost_on_time_while_better}× terwijl je niet slechter stond) · ${fmt(t.fast_error_share)}% van je fouten speelde je in <3 s met nog >30% bedenktijd.`;
+  hbars($("#motif-chart"), s.motifs_selected.slice(0, 10).map(([k, n]) => ({label: k, value: n, dec: 0, tip: `${n}× bij een fout of blunder`})));
+  const c = s.conversion;
+  const thrown = c.drawn_from_winning + c.lost_from_winning;
+  $("#conv-tiles").innerHTML = [
+    [c.winning_games ? fmt(100 * c.converted / c.winning_games, 0) + "%" : "–", `gewonnen stellingen omgezet (${c.converted}/${c.winning_games})`],
+    [thrown, `niet gewonnen (${c.drawn_from_winning} remise, ${c.lost_from_winning} verlies)`],
+    [c.losing_games ? fmt(100 * (c.saved_draw + c.comeback_win) / c.losing_games, 0) + "%" : "–", `verloren stellingen gered (${c.saved_draw + c.comeback_win}/${c.losing_games})`],
+  ].map(([v, l]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+  const dp = s.losses.decisive_phase;
+  hbars($("#loss-chart"), Object.entries(dp).sort((a, b) => b[1] - a[1]).map(([k, n]) => ({
+    label: PH[k] ? `fout in ${PH[k]}` : k, value: n, dec: 0, tip: `${n} van ${s.losses.count} verliespartijen`})));
+}
+
+function renderOpenings(s) {
+  const rows = s.openings.slice().sort((a, b) => a.vs_expected - b.vs_expected);
+  if (!rows.length) { $("#open-table").innerHTML = '<tr><td class="note">Te weinig partijen per opening in deze selectie.</td></tr>'; return; }
+  const max = Math.max(...rows.map((r) => Math.abs(r.vs_expected))) || 1;
+  const bar = (v) => {
+    const w = 60 * Math.abs(v) / max;
+    return `<svg width="124" height="12" style="display:inline-block;vertical-align:middle"><line x1="62" x2="62" y1="0" y2="12" class="gridline"/>` +
+      `<rect x="${v < 0 ? 62 - w : 62}" y="2" width="${Math.max(1, w)}" height="8" rx="3" fill="${v < 0 ? "var(--neg)" : "var(--pos)"}"/></svg>`;
+  };
+  $("#open-table").innerHTML = `<tr><th>Opening</th><th>Kleur</th><th class="n">Partijen</th><th class="n">Score</th>
+    <th class="n">± verwachting</th><th></th><th class="n">Fouten/100 in opening</th><th>Zwakste lijn</th></tr>` +
+    rows.map((o) => {
+      const weak = (o.move_lines || [])[0];
+      return `<tr class="click" data-fam="${esc(o.family)}" data-col="${o.color}"><td>${esc(o.family)}</td><td>${COL[o.color]}</td>
+      <td class="n">${o.games}</td><td class="n">${fmt(o.score)}%</td><td class="n">${sgn(o.vs_expected)}</td><td>${bar(o.vs_expected)}</td>
+      <td class="n">${fmt(o.opening_errors, 2)}</td><td class="note">${weak ? `${esc(weak.line)} (${weak.games}×, ${fmt(weak.score, 0)}%)` : ""}</td></tr>`;
+    }).join("");
+  document.querySelectorAll("#open-table tr.click").forEach((tr) => tr.addEventListener("click", () => {
+    state.f.family = tr.dataset.fam; state.f.color = tr.dataset.col;
+    $("#f-family").value = state.f.family; $("#f-color").value = state.f.color;
+    refresh(); scrollTo({top: 0, behavior: "smooth"});
+  }));
+}
+
+const doneKey = (id) => "ci-reviewed:" + id;
+function renderLessons(s) {
+  const hide = $("#hide-done").checked;
+  const items = s.lessons.filter((x) => !(hide && localStorage.getItem(doneKey(x.id))));
+  if (!items.length) { $("#lesson-list").innerHTML = '<p class="note">Geen partijen (meer) in deze selectie.</p>'; return; }
+  $("#lesson-list").innerHTML = items.slice(0, 18).map((x) => {
+    const done = !!localStorage.getItem(doneKey(x.id));
+    return `<div class="lesson${done ? " done" : ""}">
+      <div class="top"><span>${esc(x.date)} · ${TC[x.time_class] || x.time_class} · ${COL[x.color]}</span><span class="${x.result}">${RES[x.result]}</span></div>
+      <div>vs ${esc(x.opponent)} (${x.opp_rating ?? "?"}) · <span class="note">${esc(x.opening)}</span></div>
+      <div class="mv">${x.move_no}. ${esc(x.san)} <span class="note">beter: ${esc(x.best || "?")}</span></div>
+      <div class="note">winstkans −${x.drop} pp ${IN_PH[x.phase]}${x.max_wp >= 85 ? `, stond eerder op ${x.max_wp}% winstkans` : ""}</div>
+      <div>${(x.motifs || []).map((m) => `<span class="pill">${esc(m)}</span>`).join("")}</div>
+      <div class="act"><a href="${esc(x.url)}" target="_blank" rel="noopener">Partij openen ↗</a>
+        <label><input type="checkbox" data-id="${esc(x.id)}" ${done ? "checked" : ""}> geanalyseerd</label></div></div>`;
+  }).join("");
+  document.querySelectorAll("#lesson-list input[type=checkbox]").forEach((cb) => cb.addEventListener("change", () => {
+    cb.checked ? localStorage.setItem(doneKey(cb.dataset.id), new Date().toISOString()) : localStorage.removeItem(doneKey(cb.dataset.id));
+    renderLessons(state.data);
+  }));
+}
+
+function renderPlan(s) {
+  const p = s.plan;
+  $("#plan-focus").innerHTML = p.focus.map((f) => `<li>${md(f)}</li>`).join("");
+  $("#plan-open").innerHTML = (p.openings.length ? p.openings.map((o) =>
+    `<li><strong>${esc(o.name)}</strong> (${COL[o.color]}): ${esc(o.why)}. ${esc(o.action)}</li>`).join("")
+    : '<li class="note">Geen opening scoort duidelijk onder verwachting in deze selectie.</li>') +
+    (p.best_openings.length ? `<li class="note">Sterk: ${p.best_openings.map((o) => `${esc(o.family)} (${COL[o.color]}, ${sgn(o.vs_expected)})`).join(", ")}</li>` : "");
+  $("#plan-themes").innerHTML = p.themes.map((t) => `<li><strong>${esc(t.motif)}</strong> (${t.count}×): ${esc(t.advice)}</li>`).join("");
+  const today = ["Zo", "Ma", "Di", "Wo", "Do", "Vr", "Za"][new Date().getDay()];
+  $("#plan-week").innerHTML = p.week.map(([d, t]) => `<div class="${d === today ? "today" : ""}"><b>${d}${d === today ? " · vandaag" : ""}</b>${md(t)}</div>`).join("");
+}
+
+function renderGames() {
+  const {key, dir} = state.sort;
+  const rows = state.games.slice().sort((a, b) => {
+    const va = a[key], vb = b[key];
+    return (va > vb ? 1 : va < vb ? -1 : 0) * dir;
+  });
+  const th = (k, label, n) => `<th class="sort${n ? " n" : ""}" data-k="${k}">${label}${key === k ? (dir > 0 ? " ▲" : " ▼") : ""}</th>`;
+  $("#game-table").innerHTML = `<tr>${th("date", "Datum")}${th("time_class", "Tempo")}<th>Kleur</th>${th("opponent", "Tegenstander")}
+    ${th("result", "Uitslag")}<th>Opening</th>${th("accuracy", "Nauwk.", 1)}${th("blunders", "Blunders", 1)}${th("mistakes", "Fouten", 1)}<th>Grootste fout</th><th></th></tr>` +
+    rows.slice(0, state.show).map((g) => `<tr><td>${g.date}</td><td>${TC[g.time_class] || g.time_class}</td><td>${COL[g.color]}</td>
+      <td>${esc(g.opponent)} <span class="note">${g.opp_rating ?? ""}</span></td><td class="${g.result}">${RES[g.result]}</td>
+      <td class="note">${esc(g.opening)}</td><td class="n">${fmt(g.accuracy)}</td><td class="n">${g.blunders}</td><td class="n">${g.mistakes}</td>
+      <td class="note">${g.worst ? `${g.worst.move_no}. ${esc(g.worst.san)} (−${g.worst.drop} pp, beter ${esc(g.worst.best || "?")})` : ""}</td>
+      <td><a href="${esc(g.url)}" target="_blank" rel="noopener">↗</a></td></tr>`).join("");
+  $("#games-note").innerHTML = `${Math.min(state.show, rows.length)} van de ${state.data.n_games.toLocaleString("nl-BE")} partijen in deze selectie (klik op een kolomkop om te sorteren).` +
+    (state.show < rows.length ? ' <button id="more">Toon meer</button>' : "");
+  const more = $("#more"); if (more) more.addEventListener("click", () => { state.show += 100; renderGames(); });
+  document.querySelectorAll("#game-table th.sort").forEach((t) => t.addEventListener("click", () => {
+    state.sort = {key: t.dataset.k, dir: state.sort.key === t.dataset.k ? -state.sort.dir : -1};
+    renderGames();
+  }));
+}
+
+// ------------------------------------------------------------------ sync
+let polling = null;
+const ago = (iso) => {
+  if (!iso) return "nooit";
+  const min = Math.round((Date.now() - new Date(iso)) / 60000);
+  return min < 1 ? "zojuist" : min < 60 ? `${min} min geleden` : min < 1440 ? `${Math.round(min / 60)} uur geleden` : `${Math.round(min / 1440)} dagen geleden`;
+};
+function renderSync(st) {
+  const btn = $("#syncbtn");
+  btn.disabled = !!st.running;
+  btn.textContent = st.running ? "Bezig met synchroniseren..." : "Nu synchroniseren";
+  let txt = st.running ? "Nieuwe partijen ophalen en analyseren..." : `Laatste sync: ${ago(st.last_sync)}`;
+  if (!st.running && st.last_sync && st.new_games != null) txt += ` (${st.new_games} nieuw)`;
+  if (!st.running && st.error) txt += ` · fout: ${st.error}`;
+  if (!st.running && st.next_run) txt += ` · volgende: ${new Date(st.next_run).toLocaleTimeString("nl-BE", {hour: "2-digit", minute: "2-digit"})}`;
+  $("#syncstatus").textContent = txt;
+  if (st.running && !polling) polling = setInterval(pollSync, 3000);
+}
+async function pollSync() {
+  const st = await api("/api/sync");
+  renderSync(st);
+  if (!st.running) { clearInterval(polling); polling = null; await loadMeta(); refresh(); }
+}
+$("#syncbtn").addEventListener("click", async () => renderSync(await api("/api/sync", {method: "POST"})));
+
+// ------------------------------------------------------------------ wiring
+for (const k of ["period", "tc", "color", "family", "phase"])
+  $(`#f-${k}`).addEventListener("change", (e) => { state.f[k] = e.target.value; refresh(); });
+$("#reset").addEventListener("click", () => {
+  state.f = {}; for (const k of ["period", "tc", "color", "family", "phase"]) $(`#f-${k}`).value = ""; refresh();
+});
+document.querySelectorAll("#metric button").forEach((b) => b.addEventListener("click", () => { state.metric = b.dataset.m; writeHash(); renderProgress(); }));
+$("#hide-done").addEventListener("change", () => renderLessons(state.data));
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => state.data && state.data.n_games && renderProgress(), 150); });
+setInterval(async () => { if (!polling) renderSync(await api("/api/sync")); }, 60000);
+
+readHash();
+loadMeta().then(refresh);
+</script>
+</body>
+</html>

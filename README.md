@@ -57,6 +57,9 @@ pip install -e ".[dev]"
 
 # 3. Everything in one go: download, analyse, report
 chess-insights all <username> --years 2
+
+# Or start the interactive app (see below)
+./start.sh
 ```
 
 Or step by step:
@@ -70,6 +73,88 @@ chess-insights report  <username> --out reports
 The analysis is cached in `data/analysis.jsonl` (one line per game). Interrupt
 it at any time and re-run: finished games are skipped, and a later run with a
 higher `--nodes` re-analyses games that were done with a lower budget.
+
+## Interactive app (localhost) with automatic sync
+
+Besides the static report there is a local web app that keeps itself up to date.
+
+![Interactive app](reports/app-screenshot.png)
+
+```bash
+./start.sh            # macOS / Linux   (or: make run, or double-click start.command on macOS)
+start.bat             # Windows         (double-click in Explorer)
+```
+
+The first start creates a virtualenv in `.venv`, installs the package, asks for
+your username once (stored in `data/config.json`) and opens
+<http://localhost:8765> in your browser. Starting it again while it is already
+running just opens the browser.
+
+**What it does**
+
+- **Filters** on period, time control, colour, opening family and game phase;
+  every number, chart and the training plan are recomputed for the selection
+  (the filter state lives in the URL, so views can be bookmarked).
+- **Progress over time**: rating per time control, accuracy, mistakes and
+  blunders per 100 moves and score, per month (per week for short periods) with
+  a rolling average.
+- **Weak spots**: errors per phase, blunder rate by remaining clock, recurring
+  tactical patterns, conversion of winning positions, phase of the decisive
+  mistake in losses.
+- **Openings** ranked by points lost versus rating expectation, with the
+  weakest move order; click a row to filter on it.
+- **Most instructive games** with the critical move, the engine's better move
+  and a link to the game; tick them off once reviewed (kept in the browser).
+- **Training plan** and weekly schedule, recalculated for the current filters.
+
+**Automatic sync.** While the app runs it syncs every 6 hours (change with
+`./start.sh --every 3`, disable with `--every 0`), and the *Nu synchroniseren*
+button syncs on demand. A sync is incremental: it only downloads the window
+since your newest stored game (with a two-day overlap), drops duplicates by
+game id, appends new games to `data/games.jsonl` and analyses only games that
+are not in `data/analysis.jsonl` yet. The dashboard picks up the new games
+without a restart. A lock file prevents two syncs from running at once, and the
+outcome of each run is written to `data/sync_state.json` and `data/sync.log`.
+
+```bash
+chess-insights sync              # one incremental sync from the command line
+```
+
+### Syncing when the app is closed
+
+To keep syncing in the background, register the sync with the operating
+system's scheduler (uses the Python of the current virtualenv):
+
+```bash
+.venv/bin/chess-insights schedule install --every 6     # macOS / Linux
+.venv\Scripts\chess-insights schedule install --every 6  # Windows
+chess-insights schedule status | remove
+```
+
+| OS | What `schedule install` does | Manual alternative |
+|---|---|---|
+| Linux | adds a tagged line to your crontab (`crontab -l`) | `17 */6 * * * /path/.venv/bin/chess-insights sync --data /path/data` |
+| macOS | writes `~/Library/LaunchAgents/com.chess-insights.sync.plist` (`StartInterval`) and loads it with `launchctl` | `launchctl load` / `unload` that plist |
+| Windows | creates the Task Scheduler task `chess-insights-sync` with `schtasks /SC HOURLY /MO 6` | Task Scheduler → *Create Basic Task* → run `.venv\Scripts\chess-insights.exe sync --data C:\path\data` |
+
+Scheduled runs log to `data/sync.out.log`. If Stockfish is not on your `PATH`,
+start once with `--stockfish /path/to/stockfish` (or set `STOCKFISH_PATH`); the
+path is remembered in `data/config.json` for scheduled runs.
+
+### Reusing an existing analysis
+
+Analysing two years of games takes about an hour. If you already have
+`games.jsonl` and `analysis.jsonl` from an earlier run, copy them into `data/`
+before the first start: the sync then only adds what is new.
+
+### Architecture of the app
+
+| Module | Responsibility |
+|---|---|
+| `sync.py` | Incremental fetch per platform, de-duplication, append-only storage, lock file, sync state/log. |
+| `app.py` | Standard-library HTTP server (no extra dependencies), JSON API, in-memory rows with an on-disk pickle cache so restarts take < 1 s, background scheduler. |
+| `web/index.html` | Single-file front end (vanilla JS, inline SVG charts with hover tooltips, light/dark mode). |
+| `schedule.py` | Installs/removes the cron, launchd or Task Scheduler entry. |
 
 ## How it works
 
@@ -92,6 +177,7 @@ Chess.com / Lichess API
 | `stats.py` | Aggregates moves and games into the report statistics. |
 | `plan.py` | Rule-based training plan derived from the statistics. |
 | `report.py` | Self-contained HTML dashboard (inline SVG charts, light/dark mode) and Markdown report. |
+| `sync.py`, `app.py`, `schedule.py` | Incremental sync, local web app and OS scheduling (see above). |
 
 ### Methodology
 

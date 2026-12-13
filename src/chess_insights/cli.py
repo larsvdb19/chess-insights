@@ -72,6 +72,61 @@ def cmd_all(args) -> None:
     cmd_report(args)
 
 
+def _user(args) -> str:
+    """Username from the command line, else from data/config.json (remembered)."""
+    from .sync import load_config, save_config
+    if getattr(args, "user", None):
+        save_config(args.data, user=args.user)
+        return args.user
+    user = load_config(args.data).get("user")
+    if not user and sys.stdin.isatty():
+        user = input("Je Chess.com/Lichess-gebruikersnaam: ").strip()
+        if user:
+            save_config(args.data, user=user)
+    if not user:
+        sys.exit("Geef je gebruikersnaam op, bv. `chess-insights serve larsvdb16` "
+                 "(wordt daarna onthouden).")
+    return user
+
+
+def _sync_kwargs(args) -> dict:
+    from .sync import load_config, save_config
+    if args.stockfish:  # remember a custom Stockfish path for scheduled runs
+        save_config(args.data, stockfish=args.stockfish)
+    return {"platforms": tuple(args.platforms), "years": args.years, "nodes": args.nodes,
+            "workers": args.workers,
+            "stockfish": args.stockfish or load_config(args.data).get("stockfish")}
+
+
+def cmd_sync(args) -> None:
+    from .sync import SyncLocked, sync
+    try:
+        st = sync(_user(args), args.data, **_sync_kwargs(args))
+    except SyncLocked as exc:
+        print(exc)
+        return
+    if st.get("error"):
+        sys.exit(f"Sync mislukt: {st['error']}")
+    print(f"{st['new_games']} nieuwe partijen, {st['total_games']} in totaal"
+          + (f", {st['pending_analysis']} nog niet geanalyseerd" if st["pending_analysis"] else ""))
+
+
+def cmd_serve(args) -> None:
+    from .app import serve
+    serve(_user(args), args.data, host=args.host, port=args.port, every_h=args.every,
+          open_browser=not args.no_browser, **_sync_kwargs(args))
+
+
+def cmd_schedule(args) -> None:
+    from . import schedule
+    if args.action == "install":
+        print(schedule.install(_user(args), args.data, args.every))
+    elif args.action == "remove":
+        print(schedule.remove())
+    else:
+        print(schedule.status())
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="chess-insights",
                                 description="Analyseer je eigen schaakpartijen met Stockfish.")
@@ -109,6 +164,26 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("all", help="fetch + analyse + report")
     common(sp); fetch_opts(sp); engine_opts(sp); report_opts(sp)  # noqa: E702
     sp.set_defaults(func=cmd_all)
+
+    def opt_user(sp):
+        sp.add_argument("user", nargs="?", help="gebruikersnaam (wordt onthouden in data/config.json)")
+        sp.add_argument("--data", type=Path, default=Path("data"), help="datamap (default: data)")
+
+    sp = sub.add_parser("sync", help="alleen nieuwe partijen ophalen en analyseren")
+    opt_user(sp); fetch_opts(sp); engine_opts(sp); sp.set_defaults(func=cmd_sync)  # noqa: E702
+    sp = sub.add_parser("serve", help="interactieve webapp op localhost starten")
+    opt_user(sp); fetch_opts(sp); engine_opts(sp)  # noqa: E702
+    sp.add_argument("--port", type=int, default=8765)
+    sp.add_argument("--host", default="127.0.0.1")
+    sp.add_argument("--every", type=float, default=6.0,
+                    help="automatisch synchroniseren elke N uur zolang de app draait (0 = uit)")
+    sp.add_argument("--no-browser", action="store_true", help="browser niet automatisch openen")
+    sp.set_defaults(func=cmd_serve)
+    sp = sub.add_parser("schedule", help="periodieke sync via cron/launchd/Taakplanner")
+    sp.add_argument("action", choices=["install", "remove", "status"])
+    opt_user(sp)
+    sp.add_argument("--every", type=int, default=6, help="interval in uren (1-23, default 6)")
+    sp.set_defaults(func=cmd_schedule)
     return p
 
 
